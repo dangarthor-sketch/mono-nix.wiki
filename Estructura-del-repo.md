@@ -29,7 +29,7 @@ flake.nix
 | `common.nix` | arranque, red, idioma y zona horaria, teclado, Plasma 6 y SDDM, sonido, usuario, paquetes, flakes, limpieza automática semanal (`nix.gc`, borra generaciones de más de 14 días), zram, Flatpak, KDE Connect |
 | `niri.nix` | `programs.niri`, sesión por defecto, polkit, UPower, udisks2, power-profiles-daemon, Bluetooth, NetworkManager, PipeWire, portales XDG, fuente Nerd Font y los programas de la sesión |
 | `boot-theme.nix` | tema de GRUB y fondo y fuente de SDDM |
-| `artcraft.nix` | ofimática ArtCraft (WordCraft, GridCraft, DeckCraft) a partir de sus AppImage oficiales |
+| `artcraft.nix` | ofimática ArtCraft (WordCraft, GridCraft, DeckCraft, PdfCraft, DesignCraft) a partir de sus AppImage oficiales |
 
 ## `home/`
 

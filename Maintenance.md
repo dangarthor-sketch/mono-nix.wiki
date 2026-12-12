@@ -66,13 +66,13 @@ To see what takes space: `ncdu /` or **Filelight**.
 
 ## ArtCraft office apps
 
-WordCraft, GridCraft and DeckCraft aren't in nixpkgs, so `nix flake update` won't update them. To move to a new release, change each app's `version` and `hash` in `modules/artcraft.nix`. The hash is the `sha256` GitHub shows next to each release file, or get it with:
+WordCraft, GridCraft, DeckCraft, PdfCraft and DesignCraft aren't in nixpkgs, so `nix flake update` won't update them. To move to a new release, change each app's `version` and `hash` in `modules/artcraft.nix`. The hash is the `sha256` GitHub shows next to each release file, or get it with:
 
 ```sh
 nix store prefetch-file https://github.com/storytold/wordcraft/releases/download/vX.Y.Z/wordcraft-X.Y.Z-linux-x86_64.AppImage
 ```
 
-All three are in **alpha**: some features are still missing and compatibility with Office and LibreOffice files isn't complete. If you need LibreOffice for a one-off: `nix-shell -p libreoffice --run libreoffice`.
+All of them are in **alpha**: some features are still missing and compatibility with Office and LibreOffice files isn't complete. If you need LibreOffice for a one-off: `nix-shell -p libreoffice --run libreoffice`.
 
 ## Flatpak
 

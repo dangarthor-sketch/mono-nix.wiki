@@ -66,13 +66,13 @@ Para ver qué ocupa espacio: `ncdu /` o **Filelight**.
 
 ## Ofimática ArtCraft
 
-WordCraft, GridCraft y DeckCraft no están en nixpkgs, así que `nix flake update` no las actualiza. Para pasar a una versión nueva, cambia `version` y `hash` de cada una en `modules/artcraft.nix`. El hash es el `sha256` que GitHub muestra junto a cada archivo de la release, o lo puedes obtener con:
+WordCraft, GridCraft, DeckCraft, PdfCraft y DesignCraft no están en nixpkgs, así que `nix flake update` no las actualiza. Para pasar a una versión nueva, cambia `version` y `hash` de cada una en `modules/artcraft.nix`. El hash es el `sha256` que GitHub muestra junto a cada archivo de la release, o lo puedes obtener con:
 
 ```sh
 nix store prefetch-file https://github.com/storytold/wordcraft/releases/download/vX.Y.Z/wordcraft-X.Y.Z-linux-x86_64.AppImage
 ```
 
-Las tres están en fase **alfa**: todavía les faltan funciones y la compatibilidad con archivos de Office y LibreOffice no es completa. Si necesitas LibreOffice para algo puntual: `nix-shell -p libreoffice --run libreoffice`.
+Todas están en fase **alfa**: todavía les faltan funciones y la compatibilidad con archivos de Office y LibreOffice no es completa. Si necesitas LibreOffice para algo puntual: `nix-shell -p libreoffice --run libreoffice`.
 
 ## Flatpak
 
