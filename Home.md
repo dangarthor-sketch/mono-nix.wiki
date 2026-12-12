@@ -1,1 +1,37 @@
-Welcome to the mono-nix wiki!
+**Español** · [English](Home-(English))
+
+# Mono Nix 🖤
+
+Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declarado entero en un flake. La sesión principal es **niri** (compositor Wayland de columnas desplazables) con una interfaz propia hecha en **Quickshell**: barra superior, dock, lanzador de apps y panel de Ajustes. **KDE Plasma 6** queda como sesión de respaldo.
+
+![Escritorio Mono Nix](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/desktop.png)
+
+## Por dónde empezar
+
+| Quiero… | Página |
+|---|---|
+| Instalarlo | [[Instalación]] |
+| Aprender a usar el escritorio (niri, barra, dock, lanzador) | [[Primeros pasos]] |
+| Ver todos los atajos | [[Atajos de teclado]] |
+| Cambiar wifi, sonido, pantalla, fondo, ratón… sin tocar código | [[Panel de Ajustes]] |
+| Cambiar apps del dock, colores, programas, idioma… | [[Personalización]] |
+| Entender cómo está organizado el repo | [[Estructura del repo]] |
+| Actualizar, volver atrás o liberar espacio | [[Mantenimiento]] |
+| Arreglar algo que no va | [[Solución de problemas]] |
+
+## Qué trae
+
+- **niri**: las ventanas se colocan en columnas que se desplazan en horizontal; los escritorios van en vertical. Sin solapes, sin tener que ordenar nada.
+- **Barra**: escritorios, ventana activa, reloj, CPU y RAM, wifi, Bluetooth, volumen y batería, con menús desplegables.
+- **Dock**: lanzador a la izquierda, apps fijadas y abiertas en medio y Ajustes a la derecha. Se esconde solo cuando hay ventanas.
+- **Lanzador**: búsqueda, favoritos y categorías, y botones de cerrar sesión, suspender, reiniciar y apagar.
+- **Panel de Ajustes**: wifi, Bluetooth, sonido, pantalla, fondo, ventanas, ratón y teclado, energía e idioma. Los cambios se aplican al momento y se validan con `niri validate` antes de guardarse.
+- **Interfaz en español e inglés**, según el idioma del sistema o lo que elijas.
+- **Tema completo**: GRUB, SDDM, Plasma, kitty, Konsole, btop, fuzzel y mako con la misma paleta.
+- **Todo reproducible**: un `nixos-rebuild` deja el equipo igual en cualquier PC.
+
+## Requisitos
+
+- PC x86_64 con arranque **UEFI**.
+- Conexión a internet durante la instalación.
+- Unos 20 GB libres como mínimo; 40 GB o más para ir holgado.

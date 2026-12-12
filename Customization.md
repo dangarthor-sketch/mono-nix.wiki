@@ -1,0 +1,125 @@
+[Español](Personalización)
+
+# Customization
+
+Anything that isn't in the [[Settings panel]] is changed in the repo and applied by rebuilding:
+
+```sh
+cd ~/mono-nix
+git add -A
+sudo nixos-rebuild switch --flake .#escritorio
+```
+
+## Install or remove programs
+
+- **System-wide**: the `environment.systemPackages` list in `modules/common.nix`.
+- **Used by the niri session**: `modules/niri.nix`.
+- **Just for your user**: `home.packages` in `home/default.nix`.
+
+Find the exact name at <https://search.nixos.org/packages> or with `nix search nixpkgs name`. To try something without installing it: `nix-shell -p name`.
+
+If it isn't in nixpkgs, there's **Flatpak**: `flatpak install flathub com.example.App`.
+
+## Pinned dock apps (and launcher favorites)
+
+In `dotfiles/quickshell/Ui.qml`:
+
+```qml
+readonly property var pinned: [
+    "brave-browser",
+    "spotify",
+    "kitty",
+    "org.kde.dolphin",
+    "code",
+    "md.obsidian.Obsidian"
+]
+```
+
+Each entry is the `.desktop` file name without the extension. To list yours:
+
+```sh
+ls /run/current-system/sw/share/applications ~/.nix-profile/share/applications /var/lib/flatpak/exports/share/applications
+```
+
+## Colors and sizes
+
+The Quickshell palette lives in `dotfiles/quickshell/Theme.qml`:
+
+| Property | Use | Value |
+|---|---|---|
+| `bg` / `bgBar` | menu background / bar and dock | `#0a0a0a` / `#d90a0a0a` |
+| `surface` | highlighted items | `#1e1e1e` |
+| `fg` / `dim` / `faint` | normal / secondary / muted text | `#ebebeb` / `#8c8c8c` / `#4a4a4a` |
+| `nix` / `nixDark` | blue accent | `#7ebae4` / `#5277c3` |
+| `barHeight`, `dockSize`, `fontSize` | sizes | 32, 56, 10 |
+
+The same palette is repeated at the top of `home/niri.nix` (fuzzel, mako) and in `home/kde.nix` (Plasma).
+
+## Live-editing the interface
+
+In the public repo, Quickshell is copied into the **store** (`xdg.configFile."quickshell".source = ../dotfiles/quickshell;`). That works wherever the repo lives, but every change in `dotfiles/quickshell` needs a rebuild.
+
+If you'll be tweaking the interface a lot, link it straight to your copy of the repo and Quickshell will **reload by itself** every time you save. In `home/niri.nix`:
+
+```nix
+xdg.configFile."quickshell".source =
+  config.lib.file.mkOutOfStoreSymlink "/home/${user}/mono-nix/dotfiles/quickshell";
+```
+
+(Adjust the path if your repo is elsewhere.) To see errors: `qs log`.
+
+## System language, time zone and keyboard
+
+In `modules/common.nix`:
+
+```nix
+time.timeZone = "Europe/Madrid";        # e.g. "Europe/London", "America/New_York"
+i18n.defaultLocale = "es_ES.UTF-8";     # e.g. "en_US.UTF-8"
+services.xserver.xkb = { layout = "es"; … };   # e.g. "us"
+console.keyMap = "es";                  # e.g. "us"
+```
+
+Also check `i18n.extraLocaleSettings` in the same file. The niri keyboard is in `home/niri.nix` (`input { keyboard { xkb { layout "es" … } } }`); you can also change the layout from the Settings panel.
+
+## Translating the interface to another language
+
+Quickshell texts are written in Spanish in the code and go through `Tr.t("…")`. Translations live in `dotfiles/quickshell/Tr.qml`:
+
+1. Copy the `en` dictionary under another name, e.g. `fr`, and translate the values (keys stay in Spanish).
+2. In `t()`, use that dictionary when `lang === "fr"`.
+3. Update `systemLang` to detect `fr` in `LANG`, and add the option to the **System → Interface language** selector in `SettingsPage.qml`.
+
+When you add a new text to the interface, write it as `Tr.t("Spanish text")` and add its translation to `en`. Missing translations fall back to the Spanish text.
+
+## niri shortcuts and behaviour
+
+Everything is in `home/niri.nix`: shortcuts (`binds`), gaps and column widths (`layout`), window rules (`window-rule`), startup programs (`spawn-at-startup`)… Docs: <https://github.com/YaLTeR/niri/wiki>.
+
+Example, always open an app floating:
+
+```kdl
+window-rule {
+    match app-id=r#"^org\.gnome\.Calculator$"#
+    open-floating true
+}
+```
+
+You can find a window's `app-id` with `niri msg windows`.
+
+## Default and SDDM wallpaper
+
+- **Default**: `wallpaper` at the top of `home/niri.nix`.
+- **SDDM and GRUB**: `modules/boot-theme.nix`, using images from `dotfiles/`.
+- To generate new wallpapers in the same style: `scripts/gen_wave.py` and `scripts/gen_lock.py`.
+
+## KDE Plasma (fallback session)
+
+`home/kde.nix` sets up Plasma with **plasma-manager**: theme, top panel, floating dock, shortcuts and virtual desktops. If you never use Plasma, you can drop it: remove `./kde.nix` from `home/default.nix` and `services.desktopManager.plasma6` from `modules/common.nix`. Note that niri still uses some KDE apps (Dolphin, polkit-kde-agent, systemsettings), which are installed separately in `modules/niri.nix`.
+
+## Adding another machine
+
+1. Copy `hosts/escritorio` to `hosts/laptop` and put its `hardware-configuration.nix` there.
+2. In `flake.nix`, add `laptop = mkHost "laptop";`.
+3. Rebuild with `--flake .#laptop`.
+
+Each machine keeps its own differences (keyd, hostname, hardware) and shares everything else.

@@ -1,0 +1,37 @@
+[Español](Home) · **English**
+
+# Mono Nix 🖤
+
+A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared entirely in one flake. The main session is **niri** (a scrollable-tiling Wayland compositor) with a custom **Quickshell** interface: top bar, dock, app launcher and Settings panel. **KDE Plasma 6** stays as a fallback session.
+
+![Mono Nix desktop](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/desktop.png)
+
+## Where to start
+
+| I want to… | Page |
+|---|---|
+| Install it | [[Installation]] |
+| Learn the desktop (niri, bar, dock, launcher) | [[Getting started]] |
+| See every shortcut | [[Keyboard shortcuts]] |
+| Change Wi-Fi, sound, display, wallpaper, mouse… without code | [[Settings panel]] |
+| Change dock apps, colors, programs, language… | [[Customization]] |
+| Understand how the repo is organized | [[Repository layout]] |
+| Update, roll back or free up space | [[Maintenance]] |
+| Fix something that doesn't work | [[Troubleshooting]] |
+
+## What you get
+
+- **niri**: windows are laid out in columns that scroll horizontally; workspaces are stacked vertically. No overlapping and no rearranging.
+- **Bar**: workspaces, active window, clock, CPU and RAM, Wi-Fi, Bluetooth, volume and battery, with drop-down menus.
+- **Dock**: launcher on the left, pinned and open apps in the middle, Settings on the right. It hides itself when there are windows.
+- **Launcher**: search, favorites and categories, plus log out, suspend, restart and shut down.
+- **Settings panel**: Wi-Fi, Bluetooth, sound, display, wallpaper, windows, mouse and keyboard, power and language. Changes apply instantly and are checked with `niri validate` before they're saved.
+- **Spanish and English interface**, following the system language or your choice.
+- **Full theme**: GRUB, SDDM, Plasma, kitty, Konsole, btop, fuzzel and mako share the same palette.
+- **Fully reproducible**: one `nixos-rebuild` gives you the same desktop on any PC.
+
+## Requirements
+
+- An x86_64 PC with **UEFI** boot.
+- An internet connection during install.
+- At least ~20 GB free; 40 GB or more to be comfortable.
