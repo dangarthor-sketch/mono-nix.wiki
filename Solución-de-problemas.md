@@ -41,6 +41,10 @@ Si pusiste en `flake.nix` un usuario que no era el tuyo, arranca la generación 
 **El dock no aparece**
 Se esconde cuando hay ventanas. Lleva el ratón al borde inferior de la pantalla, cambia a un escritorio vacío (`Super+↓`) o abre el lanzador.
 
+**Una app recién instalada sale con un icono genérico en el dock o el lanzador**
+Quickshell lee los iconos al arrancar. Cierra sesión y vuelve a entrar, o reinícialo:
+`pkill quickshell; niri msg action spawn -- quickshell`.
+
 **El toque de Super no abre el lanzador**
 Usa **Super+Espacio**. El toque corto lo gestiona `keyd` (`hosts/escritorio/configuration.nix`): comprueba que el servicio funciona con `systemctl status keyd`. Si mantienes Super más de 250 ms, ya no cuenta como toque.
 

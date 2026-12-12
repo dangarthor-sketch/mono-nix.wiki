@@ -41,6 +41,10 @@ If you set a `user` in `flake.nix` that wasn't yours, boot the previous generati
 **The dock doesn't show up**
 It hides when there are windows. Move the mouse to the bottom edge of the screen, switch to an empty workspace (`Super+↓`) or open the launcher.
 
+**A newly installed app shows a generic icon in the dock or launcher**
+Quickshell reads icons when it starts. Log out and back in, or restart it:
+`pkill quickshell; niri msg action spawn -- quickshell`.
+
 **Tapping Super doesn't open the launcher**
 Use **Super+Space**. The short tap is handled by `keyd` (`hosts/escritorio/configuration.nix`): check the service with `systemctl status keyd`. Holding Super longer than 250 ms no longer counts as a tap.
 
