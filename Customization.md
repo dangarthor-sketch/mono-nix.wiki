@@ -112,7 +112,7 @@ You can find a window's `app-id` with `niri msg windows`.
 - **SDDM and GRUB**: `modules/boot-theme.nix`, using images from `dotfiles/`.
 - To generate new wallpapers in the same style: `scripts/gen_wave.py` and `scripts/gen_lock.py`.
 
-## KDE Plasma (fallback session)
+## KDE Plasma (meant for PC)
 
 `home/kde.nix` sets up Plasma with **plasma-manager**: theme, top panel, floating dock, shortcuts and virtual desktops. If you never use Plasma, you can drop it: remove `./kde.nix` from `home/default.nix` and `services.desktopManager.plasma6` from `modules/common.nix`. Note that niri still uses some KDE apps (Dolphin, polkit-kde-agent, systemsettings), which are installed separately in `modules/niri.nix`.
 

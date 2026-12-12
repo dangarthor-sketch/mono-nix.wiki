@@ -2,7 +2,7 @@
 
 # Mono Nix 🖤
 
-A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared entirely in one flake. The main session is **niri** (a scrollable-tiling Wayland compositor) with a custom **Quickshell** interface: top bar, dock, app launcher and Settings panel. **KDE Plasma 6** stays as a fallback session.
+A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared entirely in one flake. It ships two sessions: **niri** (a scrollable-tiling Wayland compositor) with a custom **Quickshell** interface (top bar, dock, app launcher and Settings panel), and **KDE Plasma 6**, the classic desktop.
 
 **niri or KDE?** Both sessions are installed and you pick one in SDDM. **KDE Plasma** is meant for the **desktop PC** (big screen, mouse, classic desktop) and **niri** for the **laptop** (column tiling, keyboard-driven, lighter). It's just a suggestion: use whichever you like, on whatever machine you want.
 
