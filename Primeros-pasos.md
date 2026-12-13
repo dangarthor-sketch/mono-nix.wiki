@@ -59,7 +59,7 @@ Se abre con un **toque corto de Super**, **Super+Espacio**, **Super+D** o el bot
 - **Escribe** para buscar en nombre, descripción y palabras clave. **Intro** abre el primer resultado.
 - **Flechas** para moverte y **Tab / Shift+Tab** para cambiar de categoría.
 - **Esc** borra la búsqueda; si ya está vacía, cierra el lanzador.
-- Abajo: **Ajustes** a la izquierda y **cerrar sesión, suspender, reiniciar y apagar** a la derecha.
+- Abajo: **Ajustes** a la izquierda y **salvapantallas, cerrar sesión, suspender, reiniciar y apagar** a la derecha.
 
 **Super+Shift+D** abre **fuzzel**, un lanzador alternativo más compacto, en forma de lista.
 

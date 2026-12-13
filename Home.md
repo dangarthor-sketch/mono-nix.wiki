@@ -32,9 +32,9 @@ Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declara
 - **niri**: las ventanas se colocan en columnas que se desplazan en horizontal; los escritorios van en vertical. Sin solapes, sin tener que ordenar nada.
 - **Barra**: escritorios, ventana activa, reloj, CPU y RAM, wifi, Bluetooth, volumen y batería, con menús desplegables.
 - **Dock**: lanzador a la izquierda, apps fijadas y abiertas en medio y Ajustes a la derecha. Se esconde solo cuando hay ventanas.
-- **Lanzador**: búsqueda, favoritos y categorías, y botones de cerrar sesión, suspender, reiniciar y apagar.
+- **Lanzador**: búsqueda, favoritos y categorías, y botones de salvapantallas, cerrar sesión, suspender, reiniciar y apagar.
 - **Panel de Ajustes**: wifi, Bluetooth, sonido, pantalla, fondo, ventanas, ratón y teclado, energía e idioma. Los cambios se aplican al momento y se validan con `niri validate` antes de guardarse.
-- **Salvapantallas**: el logo de NixOS girando en 3D con `fetch` cuando el equipo está inactivo (o a mano con `mono-screensaver`).
+- **Salvapantallas**: el logo de NixOS girando en 3D con `fetch` cuando el equipo está inactivo (o a mano con su botón del lanzador o `mono-screensaver`); se quita al mover el ratón o tocar una tecla.
 
   ![Salvapantallas](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/screensaver.gif)
 - **Interfaz en español e inglés**, según el idioma del sistema o lo que elijas.

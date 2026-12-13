@@ -59,7 +59,7 @@ Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the butt
 - **Type** to search names, descriptions and keywords. **Enter** launches the first result.
 - **Arrows** to move and **Tab / Shift+Tab** to switch category.
 - **Esc** clears the search; if it's already empty, it closes the launcher.
-- At the bottom: **Settings** on the left and **log out, suspend, restart and shut down** on the right.
+- At the bottom: **Settings** on the left and **screensaver, log out, suspend, restart and shut down** on the right.
 
 **Super+Shift+D** opens **fuzzel**, a more compact list-style launcher.
 
