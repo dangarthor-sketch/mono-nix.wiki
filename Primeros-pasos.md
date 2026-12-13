@@ -62,7 +62,7 @@ Se abre con un **toque corto de Super**, **Super+Espacio**, **Super+D** o el bot
 - **Escribe** para buscar en nombre, descripción y palabras clave. **Intro** abre el primer resultado.
 - **Flechas** para moverte y **Tab / Shift+Tab** para cambiar de categoría.
 - **Esc** borra la búsqueda; si ya está vacía, cierra el lanzador.
-- **Calculadora**: escribe una cuenta (`2+2*3`, `2^10`, `(1,5+2)*4`) y sale el resultado; **Intro** lo copia.
+- **Calculadora**: escribe una cuenta (`2+2*3`, `2^10`, `(1,5+2)*4`) y sale el resultado; **Intro** lo copia. O pulsa el **botón de calculadora** del pie (junto a Ajustes) para un teclado en pantalla: **Intro** da el resultado, **Esc** sale.
 - En **Favoritos**, debajo, salen las **apps recientes** que abriste desde aquí.
 - Abajo: **Ajustes** a la izquierda y **salvapantallas, cerrar sesión, suspender, reiniciar y apagar** a la derecha.
 

@@ -62,7 +62,7 @@ Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the butt
 - **Type** to search names, descriptions and keywords. **Enter** launches the first result.
 - **Arrows** to move and **Tab / Shift+Tab** to switch category.
 - **Esc** clears the search; if it's already empty, it closes the launcher.
-- **Calculator**: type a sum (`2+2*3`, `2^10`, `(1.5+2)*4`) and the result appears; **Enter** copies it.
+- **Calculator**: type a sum (`2+2*3`, `2^10`, `(1.5+2)*4`) and the result appears; **Enter** copies it. Or press the **calculator button** in the footer (next to Settings) for an on-screen keypad: **Enter** gives the result, **Esc** exits.
 - Under **Favorites** you get your **recent apps** opened from here.
 - At the bottom: **Settings** on the left and **screensaver, log out, suspend, restart and shut down** on the right.
 
