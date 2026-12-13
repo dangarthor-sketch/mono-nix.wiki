@@ -4,7 +4,7 @@
 
 Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes** del lanzador. Está pensado para cambiar lo de todos los días **sin tocar código ni reconstruir**.
 
-![Panel de Ajustes](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/settings.png)
+![Ajustes → Programas](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/settings.png)
 
 ## Secciones
 
@@ -13,11 +13,35 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | **Wi-Fi** | activar/desactivar, ver redes, conectar (con contraseña si hace falta) y desconectar |
 | **Bluetooth** | activar/desactivar, conectar, emparejar dispositivos nuevos y ver su batería. Busca solo mientras la sección está abierta |
 | **Sonido** | volumen y micrófono (clic en el icono = silenciar); salida y entrada predeterminadas |
-| **Pantalla** | brillo (si hay control), escala de cada monitor (100–200 %) y salvapantallas por inactividad (5, 10, 15 o 30 min, o nunca; la pantalla se apaga 10 min después) |
-| **Apariencia** | fondo de pantalla, separación entre ventanas, esquinas redondeadas, transparencia de las ventanas sin foco, sombras y animaciones |
+| **Pantalla** | brillo (si hay control), escala de cada monitor (100–200 %), **luz nocturna** (desactivada, de 20:00 a 7:00 o siempre, con su calidez) y salvapantallas por inactividad (5, 10, 15 o 30 min, o nunca; la pantalla se apaga 10 min después) |
+| **Apariencia** | fondo de pantalla (fotos y **fondos animados**), separación entre ventanas, esquinas redondeadas, transparencia de las ventanas sin foco, sombras y animaciones |
 | **Ratón y teclado** | velocidad del touchpad y del ratón, tocar para hacer clic, desplazamiento natural, desactivar el touchpad al escribir, distribución del teclado y Bloq Num |
+| **Notificaciones** | **No molestar** (los avisos no salen, salvo los urgentes), mostrar la última otra vez, cerrar todas y las recientes |
+| **Barra y reloj** | reloj de 24 h o 12 h, con segundos o sin ellos, con fecha o sin ella; mostrar u ocultar CPU, RAM y disco en la barra |
 | **Energía** | batería y tiempo restante; modo Ahorro, Equilibrado o Rendimiento (`power-profiles-daemon`) |
-| **Sistema** | información del equipo, **idioma de la interfaz**, ajustes avanzados de KDE y restablecer |
+| **Programas** | todo lo instalado, ordenado por tamaño o nombre, con buscador; cuánto liberarías al quitar cada uno y botón **Quitar** (ver abajo) |
+| **Almacenamiento** | espacio libre de cada disco, **qué ocupa cada carpeta** (pulsa para entrar), vaciar la papelera y borrar versiones antiguas del sistema |
+| **Sistema** | información del equipo, **idioma de la interfaz**, **actualizar el sistema**, copiar la información, ver los atajos de teclado, ajustes avanzados de KDE y restablecer |
+
+## Programas
+
+Lista todo lo que hay instalado y, para cada programa, **cuánto espacio liberarías al quitarlo** (lo que solo usa él; lo que comparte con otros no cuenta). Pulsa uno para desplegar el detalle: el paquete, dónde está (por ejemplo `modules/common.nix, línea 128`) y los botones **Quitar** y **Abrir**.
+
+En NixOS los programas se declaran en la configuración, así que **Quitar** borra el paquete de su lista en el archivo `.nix` (comentando la línea si se queda vacía). Arriba aparece entonces «Para quitar: …» con dos botones:
+
+- **Aplicar cambios**: abre una terminal con `sudo nixos-rebuild switch` (te pide la contraseña).
+- **Deshacer el último**: devuelve el archivo a como estaba, uno a uno.
+
+No deja quitar las piezas del propio escritorio (lo de `modules/niri.nix`, `boot-theme.nix` y `gpu.nix`) ni lo que trae NixOS o Plasma. Lo instalado con **Flatpak** o `nix profile` se quita al momento. La primera vez tarda unos segundos en calcular los tamaños; después se guardan en `~/.cache/mono-nix`.
+
+## Almacenamiento
+
+![Ajustes → Almacenamiento](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/storage.png)
+
+- **Discos**: espacio libre de cada partición.
+- **Qué ocupa espacio en tu carpeta**: las carpetas y archivos más grandes de tu carpeta personal. Pulsa una carpeta para entrar (󰁝 para subir), un archivo para verlo en Dolphin, donde puedes borrarlo, y **Abrir** para abrir la carpeta actual.
+- **Papelera**: cuánto ocupa y botón para vaciarla (hay que pulsarlo dos veces).
+- **Versiones antiguas del sistema**: cuánto guarda Nix en total frente a lo que usa el sistema actual. **Limpiar** borra las versiones de hace más de 7 días y actualiza el menú de arranque (pide la contraseña). Ver también [[Mantenimiento]].
 
 ## Dónde se guarda
 
@@ -27,6 +51,7 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | `~/.config/niri/mono-settings.kdl` | lo que afecta a niri (ventanas, entrada, escala), generado desde lo anterior |
 | `~/.config/mono-nix/wallpaper` | ruta del fondo elegido (la lee `mono-wallpaper`) |
 | `~/.config/mono-nix/idle-minutes` | minutos hasta el salvapantallas; la pantalla se apaga 10 min después (los lee `mono-idle`) |
+| `~/.cache/mono-nix/` | tamaños de los programas, miniaturas de los fondos animados y lo pendiente de aplicar en Programas |
 
 `config.kdl`, que genera `home/niri.nix`, termina con:
 
@@ -42,7 +67,19 @@ Antes de escribir `mono-settings.kdl`, el panel copia tu configuración a una ca
 
 ## Fondos de pantalla
 
-El panel muestra los fondos del repo (`dotfiles/wallpapers`) y las imágenes que pongas en **`~/Imágenes/Fondos`** (JPG, PNG o WebP). Los archivos con `lock` en el nombre no aparecen, porque son los de SDDM. Clic en una miniatura para cambiar el fondo.
+![Botón de fondos junto al reloj](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/wallpapers.png)
+
+Se cambian en **Apariencia** o, más rápido, con el **botón que hay a la izquierda del reloj** en la barra, que abre un desplegable con pestañas *Todos*, *Fotos* y *Animados*. Aparecen:
+
+- los fondos del repo (`dotfiles/wallpapers`);
+- las imágenes de **`~/Imágenes/Fondos`** (JPG, PNG o WebP);
+- los vídeos y GIF de **`~/Vídeos/Fondos`** (MP4, WebM, MKV, MOV…): son **fondos animados**, se ven sin sonido y en bucle con `mpvpaper`. Gastan algo de procesador y batería.
+
+Los archivos con `lock` en el nombre no aparecen, porque son los de SDDM. Clic en una miniatura para cambiar el fondo.
+
+## Luz nocturna
+
+En **Pantalla → Luz nocturna** (con `wlsunset`): *De 20:00 a 7:00* calienta los colores poco a poco al anochecer y los devuelve por la mañana; *Siempre* los deja cálidos todo el rato. **Calidez** va de 5500 K (poco) a 2500 K (muy anaranjado).
 
 ## Idioma de la interfaz
 
@@ -61,4 +98,4 @@ Afecta a la barra, el dock, el lanzador y este panel. Los nombres de las apps vi
 - **Fuentes, impresoras, temas de las apps Qt, cuentas…**: **Ajustes avanzados de KDE** (botón en Sistema), que abre `systemsettings`.
 - **Mezclador por app**: clic derecho en el volumen de la barra (pavucontrol).
 - **Redes avanzadas** (VPN, IP fija): «Más ajustes de red» en el menú wifi de la barra, que abre `nmtui`.
-- **Programas instalados, atajos, idioma del sistema**: se cambian en el repo. Ver [[Personalización]].
+- **Instalar programas nuevos, atajos, idioma del sistema**: se cambian en el repo. Ver [[Personalización]]. (Quitar programas sí se puede desde **Programas**.)

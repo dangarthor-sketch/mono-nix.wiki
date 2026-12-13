@@ -25,13 +25,16 @@ By default each window takes the whole screen (100 % column). Press **Super+R** 
 ## The bar
 
 ```
-[] [● ● ○ ○] Window title        Sat 12 Dec 22:45        [CPU RAM] [Wi-Fi] [BT] [Vol] [Bat]
+[] [● ● ○ ○] Window title     [󰸉] Sat 12 Dec 22:45     [CPU RAM disk] [Wi-Fi] [BT] [Vol] [Bat]
 ```
 
 | Item | Left click | Other |
 |---|---|---|
 |  (Nix logo) | opens/closes the launcher | |
 | Dots | go to that workspace | the long dot is the current one; grey ones have windows |
+| 󰸉 (next to the clock) | **wallpapers**: photos and animated wallpapers (video/GIF) | see [[Settings panel|Settings-panel]] |
+| CPU · RAM · disk | each one opens its menu: 2-minute graph, cores and temperature, memory and swap, disks and activity, and what uses the most | can be hidden in Settings → Bar & clock |
+| 󰂛 | shows up with **Do not disturb** on; click to turn it off | |
 | Wi-Fi | network menu: connect, password, on/off | “More network settings” opens `nmtui` |
 | Bluetooth | device menu: connect or pair | “Scan” looks for new devices |
 | Volume | sound menu: volume, mic, output | **wheel**: up/down · **middle click**: mute · **right click**: pavucontrol |
@@ -59,13 +62,19 @@ Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the butt
 - **Type** to search names, descriptions and keywords. **Enter** launches the first result.
 - **Arrows** to move and **Tab / Shift+Tab** to switch category.
 - **Esc** clears the search; if it's already empty, it closes the launcher.
+- **Calculator**: type a sum (`2+2*3`, `2^10`, `(1.5+2)*4`) and the result appears; **Enter** copies it.
+- Under **Favorites** you get your **recent apps** opened from here.
 - At the bottom: **Settings** on the left and **screensaver, log out, suspend, restart and shut down** on the right.
+
+![Launcher](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/launcher.png)
+
+![CPU menu](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/cpu.png)
 
 **Super+Shift+D** opens **fuzzel**, a more compact list-style launcher.
 
 ## Notifications
 
-**mako** shows them top-right and they disappear after 6 seconds; critical ones, with a red border, stay until you click them. To dismiss them all: `makoctl dismiss -a`.
+**mako** shows them top-right and they disappear after 6 seconds; critical ones, with a red border, stay until you click them. **Settings → Notifications** has **Do not disturb**, a button to dismiss them all and the recent ones (or `makoctl dismiss -a`).
 
 ## Screenshots
 

@@ -25,13 +25,16 @@ Al principio cada ventana ocupa la pantalla entera (columna al 100 %). Pulsa **S
 ## La barra
 
 ```
-[] [● ● ○ ○] Título de la ventana        sáb 12 dic 22:45        [CPU RAM] [Wi-Fi] [BT] [Vol] [Bat]
+[] [● ● ○ ○] Título de la ventana     [󰸉] sáb 12 dic 22:45     [CPU RAM disco] [Wi-Fi] [BT] [Vol] [Bat]
 ```
 
 | Elemento | Clic izquierdo | Otros |
 |---|---|---|
 |  (logo de Nix) | abre o cierra el lanzador | |
 | Puntos | ir a ese escritorio | el punto alargado es el actual; los grises tienen ventanas |
+| 󰸉 (junto al reloj) | **fondos de pantalla**: fotos y fondos animados (vídeo/GIF) | ver [[Panel de Ajustes|Panel-de-Ajustes]] |
+| CPU · RAM · disco | cada uno abre su desplegable: gráfica de los últimos 2 min, núcleos y temperatura, memoria y swap, discos y actividad, y lo que más gasta | se pueden ocultar en Ajustes → Barra y reloj |
+| 󰂛 | aparece con **No molestar** activado; clic para quitarlo | |
 | Wi-Fi | menú de redes: conectar, contraseña, activar/desactivar | «Más ajustes de red» abre `nmtui` |
 | Bluetooth | menú de dispositivos: conectar o emparejar | «Buscar» busca dispositivos nuevos |
 | Volumen | menú de sonido: volumen, micrófono, salida | **rueda**: subir/bajar · **clic central**: silenciar · **clic derecho**: pavucontrol |
@@ -59,13 +62,19 @@ Se abre con un **toque corto de Super**, **Super+Espacio**, **Super+D** o el bot
 - **Escribe** para buscar en nombre, descripción y palabras clave. **Intro** abre el primer resultado.
 - **Flechas** para moverte y **Tab / Shift+Tab** para cambiar de categoría.
 - **Esc** borra la búsqueda; si ya está vacía, cierra el lanzador.
+- **Calculadora**: escribe una cuenta (`2+2*3`, `2^10`, `(1,5+2)*4`) y sale el resultado; **Intro** lo copia.
+- En **Favoritos**, debajo, salen las **apps recientes** que abriste desde aquí.
 - Abajo: **Ajustes** a la izquierda y **salvapantallas, cerrar sesión, suspender, reiniciar y apagar** a la derecha.
+
+![Lanzador](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/launcher.png)
+
+![Desplegable de CPU](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/cpu.png)
 
 **Super+Shift+D** abre **fuzzel**, un lanzador alternativo más compacto, en forma de lista.
 
 ## Notificaciones
 
-Las muestra **mako** arriba a la derecha y desaparecen a los 6 segundos; las críticas, con borde rojo, se quedan hasta que hagas clic. Para cerrarlas todas: `makoctl dismiss -a`.
+Las muestra **mako** arriba a la derecha y desaparecen a los 6 segundos; las críticas, con borde rojo, se quedan hasta que hagas clic. En **Ajustes → Notificaciones** está **No molestar**, el botón para cerrarlas todas y las recientes (o `makoctl dismiss -a`).
 
 ## Capturas de pantalla
 

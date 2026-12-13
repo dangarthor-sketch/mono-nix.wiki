@@ -53,6 +53,8 @@ Como el repo está en git, también puedes deshacer el cambio en el código (`gi
 
 ## Liberar espacio
 
+> Sin terminal: **Ajustes → Almacenamiento → Limpiar** borra las versiones de hace más de 7 días, y ahí mismo ves qué ocupa cada carpeta. **Ajustes → Programas** dice cuánto liberaría quitar cada programa. Y **Ajustes → Sistema → Actualizar el sistema** hace `nix flake update` + `nixos-rebuild switch` en una terminal.
+
 El sistema ya borra solo, cada semana, las generaciones de más de 14 días (`nix.gc` en `modules/common.nix`) y deduplica el store (`auto-optimise-store`). Para hacerlo a mano:
 
 ```sh
