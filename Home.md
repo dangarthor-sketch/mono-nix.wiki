@@ -34,6 +34,9 @@ Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declara
 - **Dock**: lanzador a la izquierda, apps fijadas y abiertas en medio y Ajustes a la derecha. Se esconde solo cuando hay ventanas.
 - **Lanzador**: búsqueda, favoritos y categorías, y botones de cerrar sesión, suspender, reiniciar y apagar.
 - **Panel de Ajustes**: wifi, Bluetooth, sonido, pantalla, fondo, ventanas, ratón y teclado, energía e idioma. Los cambios se aplican al momento y se validan con `niri validate` antes de guardarse.
+- **Salvapantallas**: el logo de NixOS girando en 3D con `fetch` cuando el equipo está inactivo (o a mano con `mono-screensaver`).
+
+  ![Salvapantallas](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/screensaver.gif)
 - **Interfaz en español e inglés**, según el idioma del sistema o lo que elijas.
 - **Tema completo**: GRUB, SDDM, Plasma, kitty, Konsole, btop, fuzzel y mako con la misma paleta.
 - **Todo reproducible**: un `nixos-rebuild` deja el equipo igual en cualquier PC.

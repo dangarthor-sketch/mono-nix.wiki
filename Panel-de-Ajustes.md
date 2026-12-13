@@ -13,7 +13,7 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | **Wi-Fi** | activar/desactivar, ver redes, conectar (con contraseña si hace falta) y desconectar |
 | **Bluetooth** | activar/desactivar, conectar, emparejar dispositivos nuevos y ver su batería. Busca solo mientras la sección está abierta |
 | **Sonido** | volumen y micrófono (clic en el icono = silenciar); salida y entrada predeterminadas |
-| **Pantalla** | brillo (si hay control), escala de cada monitor (100–200 %) y apagado por inactividad (5, 10, 15 o 30 min, o nunca) |
+| **Pantalla** | brillo (si hay control), escala de cada monitor (100–200 %) y salvapantallas por inactividad (5, 10, 15 o 30 min, o nunca; la pantalla se apaga 10 min después) |
 | **Apariencia** | fondo de pantalla, separación entre ventanas, esquinas redondeadas, transparencia de las ventanas sin foco, sombras y animaciones |
 | **Ratón y teclado** | velocidad del touchpad y del ratón, tocar para hacer clic, desplazamiento natural, desactivar el touchpad al escribir, distribución del teclado y Bloq Num |
 | **Energía** | batería y tiempo restante; modo Ahorro, Equilibrado o Rendimiento (`power-profiles-daemon`) |
@@ -26,7 +26,7 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | `~/.config/mono-nix/settings.json` | todo lo elegido en el panel |
 | `~/.config/niri/mono-settings.kdl` | lo que afecta a niri (ventanas, entrada, escala), generado desde lo anterior |
 | `~/.config/mono-nix/wallpaper` | ruta del fondo elegido (la lee `mono-wallpaper`) |
-| `~/.config/mono-nix/idle-minutes` | minutos hasta apagar la pantalla (los lee `mono-idle`) |
+| `~/.config/mono-nix/idle-minutes` | minutos hasta el salvapantallas; la pantalla se apaga 10 min después (los lee `mono-idle`) |
 
 `config.kdl`, que genera `home/niri.nix`, termina con:
 

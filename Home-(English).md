@@ -33,6 +33,9 @@ A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared 
 - **Bar**: workspaces, active window, clock, CPU and RAM, Wi-Fi, Bluetooth, volume and battery, with drop-down menus.
 - **Dock**: launcher on the left, pinned and open apps in the middle, Settings on the right. It hides itself when there are windows.
 - **Launcher**: search, favorites and categories, plus log out, suspend, restart and shut down.
+- **Screensaver**: the NixOS logo spinning in 3D with `fetch` when the computer is idle (or by hand with `mono-screensaver`).
+
+  ![Screensaver](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/screensaver.gif)
 - **Settings panel**: Wi-Fi, Bluetooth, sound, display, wallpaper, windows, mouse and keyboard, power and language. Changes apply instantly and are checked with `niri validate` before they're saved.
 - **Spanish and English interface**, following the system language or your choice.
 - **Full theme**: GRUB, SDDM, Plasma, kitty, Konsole, btop, fuzzel and mako share the same palette.

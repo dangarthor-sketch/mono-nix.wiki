@@ -46,7 +46,7 @@ The same applies when switching bootloaders: the graphical installer usually set
 
 1. **GRUB** with the Mono Nix theme.
 2. **SDDM** with the wave background. The default session is **niri**; Plasma is in the list.
-3. When niri starts it launches the wallpaper (`mono-wallpaper`), bar and dock (`quickshell`), notifications (`mako`), the password agent (polkit) and screen blanking (`mono-idle`).
+3. When niri starts it launches the wallpaper (`mono-wallpaper`), bar and dock (`quickshell`), notifications (`mako`), the password agent (polkit) and the screensaver and screen blanking (`mono-idle`).
 4. The workspace is empty, so the dock is visible. **Tap Super** to open the launcher or press **Super+Enter** for a terminal.
 
 ## After installing

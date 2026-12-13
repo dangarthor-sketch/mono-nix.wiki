@@ -37,7 +37,7 @@ flake.nix
 |---|---|
 | `default.nix` | importa los demás; usuario, carpeta personal y `fetch` |
 | `shell.nix` | bash (zoxide, fetch al abrir), kitty, btop y fastfetch con el tema |
-| `niri.nix` | `config.kdl` completo (entrada, diseño, reglas, atajos), enlace de Quickshell, `mono-wallpaper`, `mono-idle`, fuzzel y mako |
+| `niri.nix` | `config.kdl` completo (entrada, diseño, reglas, atajos), enlace de Quickshell, `mono-wallpaper`, `mono-idle`, `mono-screensaver`, fuzzel y mako |
 | `kde.nix` | tema, paneles, atajos y efectos de Plasma |
 
 ## `dotfiles/`
