@@ -8,6 +8,12 @@ A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared 
 
 ![Mono Nix desktop](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/desktop.png)
 
+*niri session with the Quickshell interface.*
+
+![KDE Plasma desktop](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/kde.png)
+
+*KDE Plasma 6 session with the same theme: bar with CPU, RAM and disk usage.*
+
 ## Where to start
 
 | I want to… | Page |

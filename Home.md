@@ -8,6 +8,12 @@ Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declara
 
 ![Escritorio Mono Nix](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/desktop.png)
 
+*Sesión niri con la interfaz de Quickshell.*
+
+![Escritorio KDE Plasma](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/kde.png)
+
+*Sesión KDE Plasma 6 con el mismo tema: barra con CPU, RAM y % de disco.*
+
 ## Por dónde empezar
 
 | Quiero… | Página |
