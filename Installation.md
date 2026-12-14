@@ -23,7 +23,7 @@ The detailed, command-by-command steps are in the [README](https://github.com/da
    ```sh
    nixos-generate-config --show-hardware-config > hosts/escritorio/hardware-configuration.nix
    ```
-   The repo ships a placeholder that stops the build with a warning until you replace it.
+   The repo ships a placeholder: until you replace it, the configuration builds with a warning but refuses to be installed or applied.
 3. **`git add -A`**: flakes only see files git knows about.
 
 ## Language

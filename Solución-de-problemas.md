@@ -5,7 +5,7 @@
 ## Al instalar o reconstruir
 
 **«hardware-configuration.nix es un marcador»**
-No has generado el hardware de tu equipo:
+No has generado el hardware de tu equipo (sale como aviso al construir y como «Pre-switch check failed» al instalar o aplicar):
 ```sh
 nixos-generate-config --show-hardware-config > hosts/escritorio/hardware-configuration.nix
 git add -A

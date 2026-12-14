@@ -23,7 +23,7 @@ Los pasos detallados, comando a comando, están en el [README](https://github.co
    ```sh
    nixos-generate-config --show-hardware-config > hosts/escritorio/hardware-configuration.nix
    ```
-   El repo trae un marcador que detiene la compilación con un aviso mientras no lo cambies.
+   El repo trae un marcador: mientras no lo cambies, la configuración se construye con un aviso, pero se niega a instalarse o aplicarse.
 3. **`git add -A`**: los flakes solo ven los archivos que git conoce.
 
 ## Por qué `boot` y no `switch` en la opción C
