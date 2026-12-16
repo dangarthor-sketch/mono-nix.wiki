@@ -72,8 +72,8 @@ Antes de escribir `mono-settings.kdl`, el panel copia tu configuración a una ca
 Se cambian en **Apariencia** o, más rápido, con el **botón que hay a la izquierda del reloj** en la barra, que abre un desplegable con pestañas *Todos*, *Fotos* y *Animados*. Aparecen:
 
 - los fondos del repo (`dotfiles/wallpapers`);
-- las imágenes de **`~/Imágenes/Fondos`** (JPG, PNG o WebP);
-- los vídeos y GIF de **`~/Vídeos/Fondos`** (MP4, WebM, MKV, MOV…): son **fondos animados**, se ven sin sonido y en bucle con `mpvpaper`. Gastan algo de procesador y batería.
+- las imágenes de **`~/Imágenes/Fondos`** (JPG, PNG o WebP; `~/Pictures/Wallpapers` si el sistema está en inglés);
+- los vídeos y GIF de **`~/Vídeos/Fondos`** (`~/Videos/Wallpapers` en inglés; MP4, WebM, MKV, MOV…): son **fondos animados**, se ven sin sonido y en bucle con `mpvpaper`. Gastan algo de procesador y batería.
 
 Los archivos con `lock` en el nombre no aparecen, porque son los de SDDM. Clic en una miniatura para cambiar el fondo.
 

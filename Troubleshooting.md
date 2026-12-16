@@ -52,7 +52,7 @@ Use **Super+Space**. The short tap is handled by `keyd` (`hosts/escritorio/confi
 niri rejected the configuration and the panel didn't save it: the system is as it was. Use **System → Reset these settings**, or delete `~/.config/niri/mono-settings.kdl`.
 
 **The wallpaper list is empty**
-Check `cat ~/.config/mono-nix/default-wallpaper`: that path must exist. Wallpapers are looked up in that folder and in `~/Imágenes/Fondos`.
+Check `cat ~/.config/mono-nix/default-wallpaper`: that path must exist. Wallpapers are looked up in that folder and in `~/Pictures/Wallpapers` (`~/Imágenes/Fondos` on a Spanish system).
 
 **The interface is in Spanish and I want English (or the other way round)**
 Settings → System → Interface language. “Automatic” follows `LANG` (`echo $LANG`).
@@ -70,7 +70,10 @@ Bar sound menu → choose the output. For more control, right-click the volume (
 `nmcli device` should list the adapter. If it doesn't, your card may need firmware: add `hardware.enableRedistributableFirmware = true;` to your `configuration.nix`.
 
 **The screen turns off too soon, or never**
-Settings → Display → “Turn the screen off when idle”.
+Settings → Display → “Turn the screen off when idle”. The lock comes 5 minutes after the screensaver.
+
+**I can't remove programs or update from Settings**
+The repo is in `/etc/nixos` (option A) and belongs to root. Copy it to your home folder: `sudo cp -r /etc/nixos ~/mono-nix && sudo chown -R $USER: ~/mono-nix`.
 
 ## Getting help
 

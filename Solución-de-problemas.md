@@ -52,7 +52,7 @@ Usa **Super+Espacio**. El toque corto lo gestiona `keyd` (`hosts/escritorio/conf
 niri ha rechazado la configuración y el panel no la ha guardado: el sistema sigue como estaba. Usa **Sistema → Restablecer estos ajustes**, o borra `~/.config/niri/mono-settings.kdl`.
 
 **La lista de fondos está vacía**
-Comprueba `cat ~/.config/mono-nix/default-wallpaper`: la ruta debe existir. Los fondos se buscan en esa carpeta y en `~/Imágenes/Fondos`.
+Comprueba `cat ~/.config/mono-nix/default-wallpaper`: la ruta debe existir. Los fondos se buscan en esa carpeta y en `~/Imágenes/Fondos` (`~/Pictures/Wallpapers` con el sistema en inglés).
 
 **La interfaz sale en inglés y la quiero en español (o al revés)**
 Ajustes → Sistema → Idioma de la interfaz. En «Automático» sigue a `LANG` (`echo $LANG`).
@@ -70,7 +70,10 @@ Menú de sonido de la barra → elige la salida. Para más control, clic derecho
 `nmcli device` debe mostrar el adaptador. Si no lo muestra, tu tarjeta puede necesitar firmware: añade `hardware.enableRedistributableFirmware = true;` en tu `configuration.nix`.
 
 **La pantalla se apaga demasiado pronto o nunca**
-Ajustes → Pantalla → «Apagar la pantalla si no se usa».
+Ajustes → Pantalla → «Apagar la pantalla si no se usa». El bloqueo va 5 minutos después del salvapantallas.
+
+**No puedo quitar programas ni actualizar desde Ajustes**
+El repo está en `/etc/nixos` (opción A) y es de root. Cópialo a tu carpeta: `sudo cp -r /etc/nixos ~/mono-nix && sudo chown -R $USER: ~/mono-nix`.
 
 ## Pedir ayuda
 

@@ -87,6 +87,6 @@ Generadores en Python del fondo de onda, del fondo de SDDM y las imágenes de GR
 | `~/.config/niri/config.kdl` | home-manager (no lo edites: se sobrescribe) |
 | `~/.config/niri/mono-settings.kdl` | panel de Ajustes |
 | `~/.config/mono-nix/` | panel de Ajustes y home-manager |
-| `~/Imágenes/Capturas/` | capturas de niri |
-| `~/Imágenes/Fondos/` | tus fondos extra |
+| `~/Imágenes/Capturas/` | capturas de niri (`~/Pictures/Screenshots` con el sistema en inglés) |
+| `~/Imágenes/Fondos/` · `~/Vídeos/Fondos/` | tus fondos extra (`~/Pictures/Wallpapers` y `~/Videos/Wallpapers` en inglés) |
 | `*.hm-backup` | home-manager, al encontrar un archivo que ya existía |

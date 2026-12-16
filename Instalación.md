@@ -47,7 +47,7 @@ Lo mismo si cambias de cargador de arranque: el instalador gráfico suele poner 
 
 ## Después de instalar
 
-- Si instalaste con la opción A, el repo está en `/etc/nixos`. Puedes llevarlo a tu carpeta:
+- Si instalaste con la opción A, el repo está en `/etc/nixos`, que es de root. **Cópialo a tu carpeta**: sin esto, **Ajustes → Programas** (quitar programas) y **Actualizar el sistema** no pueden modificarlo:
   ```sh
   sudo cp -r /etc/nixos ~/mono-nix && sudo chown -R $USER: ~/mono-nix
   ```

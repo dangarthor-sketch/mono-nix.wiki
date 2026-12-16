@@ -65,6 +65,7 @@ They're defined in `home/niri.nix`, inside the `binds { … }` block.
 | Brightness keys | `brightnessctl` |
 | **Super+Shift+P** | turn monitors off |
 | **Super+Esc** | let shortcuts through to the app (e.g. virtual machines) |
+| **Super+Alt+L** | lock the screen (asks for your password) |
 | **Super+Shift+E** · **Ctrl+Alt+Del** | log out |
 
 ## Changing a shortcut

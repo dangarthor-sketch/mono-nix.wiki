@@ -65,7 +65,7 @@ Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the butt
 - **Esc** clears the search; if it's already empty, it closes the launcher.
 - **Calculator**: type a sum (`2+2*3`, `2^10`, `(1.5+2)*4`) and the result appears; **Enter** copies it. Or press the **calculator button** in the footer (next to Settings) for an on-screen keypad: **Enter** gives the result, **Esc** exits.
 - Under **Favorites** you get your **recent apps** opened from here.
-- At the bottom: **Settings** on the left and **screensaver, log out, suspend, restart and shut down** on the right.
+- At the bottom: **Settings** on the left and **screensaver, lock, log out, suspend, restart and shut down** on the right. Log out, restart and shut down ask for a second click to confirm.
 
 ![Launcher](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/launcher.png)
 
@@ -85,7 +85,7 @@ Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the butt
 | **Ctrl+Print** | the whole screen |
 | **Alt+Print** | the active window |
 
-They're copied to the clipboard and saved in `~/Imágenes/Capturas`.
+They're copied to the clipboard and saved in `~/Pictures/Screenshots` (`~/Imágenes/Capturas` if the system is in Spanish).
 
 ## Terminal
 

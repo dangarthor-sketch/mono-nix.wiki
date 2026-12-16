@@ -65,6 +65,7 @@ Están definidos en `home/niri.nix`, en el bloque `binds { … }`.
 | Teclas de brillo | `brightnessctl` |
 | **Super+Shift+P** | apagar los monitores |
 | **Super+Esc** | dejar pasar los atajos a la app (p. ej. máquinas virtuales) |
+| **Super+Alt+L** | bloquear la pantalla (pide tu contraseña) |
 | **Super+Shift+E** · **Ctrl+Alt+Supr** | cerrar sesión |
 
 ## Cambiar un atajo

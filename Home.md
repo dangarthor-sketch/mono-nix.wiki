@@ -35,6 +35,7 @@ Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declara
 - **Lanzador**: búsqueda, favoritos, apps recientes, categorías y calculadora, y botones de salvapantallas, cerrar sesión, suspender, reiniciar y apagar.
 - **Panel de Ajustes**: wifi, Bluetooth, sonido, pantalla y luz nocturna, fondo, ventanas, ratón y teclado, notificaciones, barra y reloj, energía, programas instalados (tamaño y quitarlos), almacenamiento, actualizaciones e idioma. Los cambios se aplican al momento y se validan con `niri validate` antes de guardarse.
 - **Salvapantallas** (niri y KDE): el logo de NixOS girando en 3D con `fetch` cuando el equipo está inactivo (en KDE a los 5 min, antes del bloqueo) (o a mano con su botón del lanzador, «Salvapantallas» en el menú de apps o `mono-screensaver`); se quita al mover el ratón o tocar una tecla.
+- **Pantalla de bloqueo** (niri): swaylock con el tema Mono Nix, 5 minutos después del salvapantallas, al suspender o cerrar la tapa, con **Super+Alt+L** o con el botón «Bloquear» del lanzador.
 
   ![Salvapantallas](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/screensaver.gif)
 - **Interfaz en español e inglés**, según el idioma del sistema o lo que elijas.

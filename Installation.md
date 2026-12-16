@@ -51,7 +51,7 @@ The same applies when switching bootloaders: the graphical installer usually set
 
 ## After installing
 
-- With option A the repo lives in `/etc/nixos`. You can move it to your home folder:
+- With option A the repo lives in `/etc/nixos`, which belongs to root. **Copy it to your home folder**: without this, **Settings → Programs** (removing programs) and **Update the system** can't modify it:
   ```sh
   sudo cp -r /etc/nixos ~/mono-nix && sudo chown -R $USER: ~/mono-nix
   ```

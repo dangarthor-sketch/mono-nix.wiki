@@ -87,6 +87,6 @@ Python generators for the wave wallpaper, the SDDM background and GRUB images, a
 | `~/.config/niri/config.kdl` | home-manager (don't edit: it gets overwritten) |
 | `~/.config/niri/mono-settings.kdl` | Settings panel |
 | `~/.config/mono-nix/` | Settings panel and home-manager |
-| `~/Imágenes/Capturas/` | niri screenshots |
-| `~/Imágenes/Fondos/` | your extra wallpapers |
+| `~/Pictures/Screenshots/` | niri screenshots (`~/Imágenes/Capturas` on a Spanish system) |
+| `~/Pictures/Wallpapers/` · `~/Videos/Wallpapers/` | your extra wallpapers (`~/Imágenes/Fondos` and `~/Vídeos/Fondos` in Spanish) |
 | `*.hm-backup` | home-manager, when it finds a file that already existed |

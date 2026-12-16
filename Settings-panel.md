@@ -72,8 +72,8 @@ Before writing `mono-settings.kdl`, the panel copies your config to a temporary 
 Change it in **Appearance** or, quicker, with the **button to the left of the clock** in the bar, which opens a menu with *All*, *Photos* and *Animated* tabs. It shows:
 
 - the repo's wallpapers (`dotfiles/wallpapers`);
-- the images in **`~/Imágenes/Fondos`** (JPG, PNG or WebP);
-- the videos and GIFs in **`~/Vídeos/Fondos`** (MP4, WebM, MKV, MOV…): these are **animated wallpapers**, played muted and looped with `mpvpaper`. They use some CPU and battery.
+- the images in **`~/Pictures/Wallpapers`** (JPG, PNG or WebP; `~/Imágenes/Fondos` on a Spanish system);
+- the videos and GIFs in **`~/Videos/Wallpapers`** (`~/Vídeos/Fondos` in Spanish; MP4, WebM, MKV, MOV…): these are **animated wallpapers**, played muted and looped with `mpvpaper`. They use some CPU and battery.
 
 Files with `lock` in their name don't appear; those are for SDDM. Click a thumbnail to switch.
 
