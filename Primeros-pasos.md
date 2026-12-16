@@ -43,14 +43,15 @@ Al principio cada ventana ocupa la pantalla entera (columna al 100 %). Pulsa **S
 ## El dock
 
 ```
-[ ⊞ │ apps fijadas · apps abiertas │ ⚙ ]
+( ⊞  apps fijadas · apps abiertas  ⚙ )
 ```
 
 - **Izquierda**: lanzador de apps.
-- **Centro**: apps fijadas primero y, tras un separador, las abiertas que no están fijadas. Un punto debajo indica que la app está abierta; si es una raya azul, tiene el foco.
+- **Centro**: apps fijadas primero y, después, las abiertas que no están fijadas. Un punto debajo indica que la app está abierta; si es una raya azul, tiene el foco.
   - **Clic** en una app cerrada: la abre. En una abierta: le da el foco. Si ya lo tiene, pasa a su siguiente ventana.
   - **Clic central**: abre una ventana nueva de esa app.
 - **Derecha**: Ajustes.
+- Flota sobre el borde inferior, translúcido y esmerilado (niri difumina lo que hay detrás), sin líneas.
 - **Se esconde solo** cuando el escritorio tiene ventanas. Para sacarlo, lleva el ratón al borde inferior de la pantalla.
 
 Para cambiar las apps fijadas, mira [[Personalización]].

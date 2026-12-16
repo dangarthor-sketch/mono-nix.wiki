@@ -47,7 +47,8 @@ The Quickshell palette lives in `dotfiles/quickshell/Theme.qml`:
 
 | Property | Use | Value |
 |---|---|---|
-| `bg` / `bgBar` | menu background / bar and dock | `#0a0a0a` / `#d90a0a0a` |
+| `bg` / `bgBar` | menu background / bar | `#0a0a0a` / `#d90a0a0a` |
+| `dockBg` | translucent dock background | `#990a0a0a` |
 | `surface` | highlighted items | `#1e1e1e` |
 | `fg` / `dim` / `faint` | normal / secondary / muted text | `#ebebeb` / `#8c8c8c` / `#4a4a4a` |
 | `nix` / `nixDark` | blue accent | `#7ebae4` / `#5277c3` |

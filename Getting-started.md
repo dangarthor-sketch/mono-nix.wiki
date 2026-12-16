@@ -43,14 +43,15 @@ By default each window takes the whole screen (100 % column). Press **Super+R** 
 ## The dock
 
 ```
-[ ⊞ │ pinned apps · open apps │ ⚙ ]
+( ⊞  pinned apps · open apps  ⚙ )
 ```
 
 - **Left**: app launcher.
-- **Middle**: pinned apps first and, after a separator, open apps that aren't pinned. A dot underneath means the app is open; a blue bar means it has focus.
+- **Middle**: pinned apps first, then open apps that aren't pinned. A dot underneath means the app is open; a blue bar means it has focus.
   - **Click** a closed app: launch it. An open one: focus it. Already focused: go to its next window.
   - **Middle click**: open a new window of that app.
 - **Right**: Settings.
+- It floats above the bottom edge, translucent and frosted (niri blurs what's behind it), with no lines.
 - **Auto-hides** when the workspace has windows. Move the mouse to the bottom edge of the screen to bring it back.
 
 To change the pinned apps, see [[Customization]].
