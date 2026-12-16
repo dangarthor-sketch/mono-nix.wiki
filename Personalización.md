@@ -114,7 +114,7 @@ El `app-id` de una ventana se ve con `niri msg windows`.
 
 ## KDE Plasma (pensado para PC y de respaldo)
 
-`home/kde.nix` configura Plasma con **plasma-manager**: tema, panel superior, dock flotante, atajos y escritorios virtuales. Si nunca usas Plasma, puedes quitarlo: elimina `./kde.nix` de `home/default.nix` y `services.desktopManager.plasma6` de `modules/common.nix`. Ten en cuenta que niri sigue usando apps de KDE (Dolphin, polkit-kde-agent, systemsettings), que se instalan aparte en `modules/niri.nix`.
+`home/kde.nix` configura Plasma con **plasma-manager**: tema, barra de tareas flotante abajo (con un plasmoide propio para el uso de CPU, RAM y disco, `dotfiles/plasmoid-usage`), panel autoocultable arriba con el selector de escritorios, atajos y escritorios virtuales. Si nunca usas Plasma, puedes quitarlo: elimina `./kde.nix` de `home/default.nix` y `services.desktopManager.plasma6` de `modules/common.nix`. Ten en cuenta que niri sigue usando apps de KDE (Dolphin, polkit-kde-agent, systemsettings), que se instalan aparte en `modules/niri.nix`.
 
 ## Añadir otro equipo
 

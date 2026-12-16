@@ -12,7 +12,7 @@ A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared 
 
 ![KDE Plasma desktop](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/kde.png)
 
-*KDE Plasma 6 session with the same theme: bar with CPU, RAM and disk usage.*
+*KDE Plasma 6 session with the same theme: floating taskbar at the bottom with apps, CPU, RAM and disk usage, Wi-Fi, brightness and clock; virtual desktops at the top in an auto-hiding panel.*
 
 ## Where to start
 

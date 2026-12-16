@@ -48,6 +48,7 @@ flake.nix
 | `wallpapers/` | fondos; los que llevan `lock` son para SDDM |
 | `grub-theme/` | tema de GRUB |
 | `plasma-theme/`, `color-schemes/`, `kwin-effect/`, `konsole/` | tema de Plasma |
+| `plasmoid-usage/` | plasmoide de Plasma: uso de CPU, RAM y disco como icono + % |
 | `kitty/`, `btop/`, `fastfetch/` | tema de la terminal y sus programas |
 
 ### `dotfiles/quickshell/`

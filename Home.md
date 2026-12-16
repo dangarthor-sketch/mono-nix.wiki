@@ -12,7 +12,7 @@ Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declara
 
 ![Escritorio KDE Plasma](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/kde.png)
 
-*Sesión KDE Plasma 6 con el mismo tema: barra con CPU, RAM y % de disco.*
+*Sesión KDE Plasma 6 con el mismo tema: barra de tareas flotante abajo con apps, CPU, RAM y % de disco, wifi, brillo y reloj; los escritorios, arriba en un panel que se oculta solo.*
 
 ## Por dónde empezar
 

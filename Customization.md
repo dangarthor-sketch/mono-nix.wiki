@@ -114,7 +114,7 @@ You can find a window's `app-id` with `niri msg windows`.
 
 ## KDE Plasma (meant for PC, and fallback)
 
-`home/kde.nix` sets up Plasma with **plasma-manager**: theme, top panel, floating dock, shortcuts and virtual desktops. If you never use Plasma, you can drop it: remove `./kde.nix` from `home/default.nix` and `services.desktopManager.plasma6` from `modules/common.nix`. Note that niri still uses some KDE apps (Dolphin, polkit-kde-agent, systemsettings), which are installed separately in `modules/niri.nix`.
+`home/kde.nix` sets up Plasma with **plasma-manager**: theme, floating taskbar at the bottom (with a custom plasmoid for CPU, RAM and disk usage, `dotfiles/plasmoid-usage`), auto-hiding top panel with the desktop pager, shortcuts and virtual desktops. If you never use Plasma, you can drop it: remove `./kde.nix` from `home/default.nix` and `services.desktopManager.plasma6` from `modules/common.nix`. Note that niri still uses some KDE apps (Dolphin, polkit-kde-agent, systemsettings), which are installed separately in `modules/niri.nix`.
 
 ## Adding another machine
 
