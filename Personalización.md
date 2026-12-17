@@ -18,14 +18,16 @@ sudo nixos-rebuild switch --flake .#escritorio
 
 Busca el nombre exacto en <https://search.nixos.org/packages> o con `nix search nixpkgs nombre`. Para probar algo sin instalarlo: `nix-shell -p nombre`.
 
-Si algo no está en nixpkgs, tienes **Flatpak**: `flatpak install flathub com.ejemplo.App`.
+Si algo no está en nixpkgs, tienes **Flatpak**: **Ajustes → Programas → Instalar programas** abre Discover con Flathub ya añadido (o `flatpak install flathub com.ejemplo.App`). Quitar, desde **Ajustes → Programas**.
 
 ## Apps fijadas en el dock (y favoritos del lanzador)
 
-En `dotfiles/quickshell/Ui.qml`:
+Sin tocar código: **clic derecho** en una app del dock o del lanzador → *Fijar en el dock*, **arrastra** las fijadas para ordenarlas, o usa **Ajustes → Dock e inicio** (ahí también eliges qué apps se abren al iniciar sesión). Se guarda en `~/.config/mono-nix/settings.json`.
+
+Las que vienen fijadas de serie están en `dotfiles/quickshell/Settings.qml`:
 
 ```qml
-readonly property var pinned: [
+property var pinned: [
     "brave-browser",
     "spotify",
     "kitty",
@@ -35,7 +37,7 @@ readonly property var pinned: [
 ]
 ```
 
-Cada entrada es el nombre del archivo `.desktop` sin la extensión. Para ver los que tienes:
+Solo valen mientras no cambies las fijadas desde el escritorio (después manda `settings.json`). Cada entrada es el nombre del archivo `.desktop` sin la extensión. Para ver los que tienes:
 
 ```sh
 ls /run/current-system/sw/share/applications ~/.nix-profile/share/applications /var/lib/flatpak/exports/share/applications
@@ -43,15 +45,15 @@ ls /run/current-system/sw/share/applications ~/.nix-profile/share/applications /
 
 ## Colores y tamaños
 
-La paleta de Quickshell está en `dotfiles/quickshell/Theme.qml`:
+El **color de acento**, el **tamaño del texto** y el **tamaño del dock** se eligen en **Ajustes → Apariencia**. El resto de la paleta de Quickshell está en `dotfiles/quickshell/Theme.qml`:
 
 | Propiedad | Uso | Valor |
 |---|---|---|
 | `bg` / `bgBar` | fondo de menús / barra | `#0a0a0a` / `#d90a0a0a` |
-| `dockBg` | fondo translúcido del dock | `#990a0a0a` |
+| `dockBg` | fondo del dock (casi opaco) | `#e6101010` |
 | `surface` | elementos resaltados | `#1e1e1e` |
 | `fg` / `dim` / `faint` | texto normal / secundario / apagado | `#ebebeb` / `#8c8c8c` / `#4a4a4a` |
-| `nix` / `nixDark` | acento azul | `#7ebae4` / `#5277c3` |
+| `nix` / `nixDark` | acento (el elegido en `accents`; azul Nix por defecto) | `#7ebae4` / `#5277c3` |
 | `barHeight`, `dockSize`, `fontSize` | tamaños | 32, 56, 10 |
 
 La misma paleta está repetida al principio de `home/niri.nix` (fuzzel, mako) y en `home/kde.nix` (Plasma).

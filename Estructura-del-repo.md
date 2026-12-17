@@ -61,19 +61,22 @@ flake.nix
 | `Launcher.qml` | lanzador (y contenedor del panel de Ajustes) |
 | `SettingsPage.qml` | contenido del panel de Ajustes |
 | `Settings.qml` | *singleton*: guarda los ajustes y genera `mono-settings.kdl` validado |
-| `QuickPanel.qml` | menús desplegables de la barra (sonido, wifi, Bluetooth) |
+| `QuickPanel.qml` | menús desplegables de la barra (sonido, wifi, Bluetooth, CPU, RAM, disco, fondos y Herramientas) |
 | `Niri.qml` | *singleton*: escritorios y ventanas de niri (lee `niri msg event-stream`) |
 | `SysInfo.qml` | *singleton*: CPU y RAM |
-| `Ui.qml` | *singleton*: estado compartido (lanzador abierto, menú abierto, apps fijadas) |
+| `Ui.qml` | *singleton*: estado compartido (lanzador abierto, menú abierto, grabación, herramientas, apps al iniciar) |
 | `Theme.qml` | *singleton*: colores y tamaños |
 | `Tr.qml` | *singleton*: traducciones e idioma |
 | `PowerButton.qml` | botón redondo con icono (pie del lanzador) |
+| `Jobs.qml` | *singleton*: tareas de mantenimiento sin terminal (actualizar, aplicar, limpiar) con `scripts/mono-apps.sh` |
+| `JobCard.qml` | tarjeta con el progreso de esas tareas, dentro de Ajustes |
 
 Quickshell se controla desde fuera con IPC:
 
 ```sh
 qs ipc call launcher toggle     # open · close · settings
-qs ipc call panel open wifi     # volume · bluetooth · close
+qs ipc call panel open wifi     # volume · bluetooth · tools · close
+qs ipc call tools run shot-area # shot-screen · shot-window · rec-area · rec-screen · rec-stop · color
 ```
 
 ## `scripts/`

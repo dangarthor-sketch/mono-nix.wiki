@@ -30,10 +30,11 @@ Escritorio NixOS minimalista en blanco y negro (con toques de azul Nix), declara
 ## Qué trae
 
 - **niri**: las ventanas se colocan en columnas que se desplazan en horizontal; los escritorios van en vertical. Sin solapes, sin tener que ordenar nada.
-- **Barra**: escritorios, ventana activa, botón de **fondos** (también animados), reloj, CPU, RAM y disco (con gráficas y procesos), wifi, Bluetooth, volumen y batería, con menús desplegables.
-- **Dock**: lanzador a la izquierda, apps fijadas y abiertas en medio y Ajustes a la derecha. Se esconde solo cuando hay ventanas.
+- **Barra**: escritorios, ventana activa, botón de **fondos** (también animados), reloj, **Herramientas** (capturas, grabar la pantalla, selector de color e historial del portapapeles), CPU, RAM y disco (con gráficas y procesos), wifi, Bluetooth, volumen y batería, con menús desplegables.
+- **Dock**: lanzador a la izquierda, apps fijadas y abiertas en medio y Ajustes a la derecha. Se esconde solo cuando hay ventanas. **Clic derecho** en una app: nueva ventana, fijar, abrir al iniciar sesión, mover a otro escritorio, cerrar… Las fijadas se **ordenan arrastrándolas**.
 - **Lanzador**: búsqueda, favoritos, apps recientes, categorías y calculadora, y botones de salvapantallas, cerrar sesión, suspender, reiniciar y apagar.
-- **Panel de Ajustes**: wifi, Bluetooth, sonido, pantalla y luz nocturna, fondo, ventanas, ratón y teclado, notificaciones, barra y reloj, energía, programas instalados (tamaño y quitarlos), almacenamiento, actualizaciones e idioma. Los cambios se aplican al momento y se validan con `niri validate` antes de guardarse.
+- **Panel de Ajustes**: wifi, Bluetooth, sonido, pantalla (escala, resolución, giro) y luz nocturna, fondo, **color de acento** y tamaños, ventanas, **dock e inicio**, ratón y teclado, notificaciones, barra y reloj, energía, programas instalados (instalar con Discover, ver tamaño y quitar), almacenamiento, actualizaciones e idioma. Los cambios se aplican al momento y se validan con `niri validate` antes de guardarse.
+- **Sin terminal**: actualizar el sistema, aplicar cambios y liberar espacio se hacen desde Ajustes, con la ventana de contraseña y el progreso a la vista.
 - **Salvapantallas** (niri y KDE): el logo de NixOS girando en 3D con `fetch` cuando el equipo está inactivo (en KDE a los 5 min, antes del bloqueo) (o a mano con su botón del lanzador, «Salvapantallas» en el menú de apps o `mono-screensaver`); se quita al mover el ratón o tocar una tecla.
 - **Pantalla de bloqueo** (niri): swaylock con el tema Mono Nix, 5 minutos después del salvapantallas, al suspender o cerrar la tapa, con **Super+Alt+L** o con el botón «Bloquear» del lanzador.
 

@@ -22,6 +22,8 @@ Están definidos en `home/niri.nix`, en el bloque `binds { … }`.
 
 ## Ventanas
 
+La ventana activa es **la que tiene el ratón encima** (sin desplazar la vista si solo se ve en parte). Con el teclado, el ratón salta a la ventana que recibe el foco.
+
 | Atajo | Acción |
 |---|---|
 | **Super+Q** | cerrar ventana |
@@ -60,6 +62,10 @@ Están definidos en `home/niri.nix`, en el bloque `binds { … }`.
 | Atajo | Acción |
 |---|---|
 | **Impr** / **Ctrl+Impr** / **Alt+Impr** | captura de zona / pantalla / ventana |
+| **Super+Shift+S** | captura de zona |
+| **Shift+Impr** / **Ctrl+Shift+Impr** | grabar una zona / la pantalla (el mismo atajo otra vez = detener) |
+| **Super+Shift+C** | selector de color (copia `#rrggbb`) |
+| **Super+Ctrl+V** | Herramientas e historial del portapapeles |
 | Teclas de volumen y silencio | volumen (también con la pantalla bloqueada) |
 | Reproducir / Siguiente / Anterior | `playerctl` |
 | Teclas de brillo | `brightnessctl` |

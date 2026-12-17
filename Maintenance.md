@@ -53,7 +53,7 @@ Since the repo is in git, you can also undo the change in the code (`git revert`
 
 ## Freeing space
 
-> Without a terminal: **Settings → Storage → Clean up** deletes versions older than 7 days, and the same page shows what each folder takes. **Settings → Programs** tells you how much removing each program would free. And **Settings → System → Update the system** runs `nix flake update` + `nixos-rebuild switch` in a terminal.
+> Without a terminal: **Settings → Storage → Clean up** deletes versions older than 7 days, and the same page shows what each folder takes. **Settings → Programs** tells you how much removing each program would free. And **Settings → System → Update the system** runs `nix flake update` + `nixos-rebuild switch`. All of them ask for the password in a window and show progress in Settings and the bar (see [[Settings panel|Settings-panel]]).
 
 The system already deletes generations older than 14 days every week (`nix.gc` in `modules/common.nix`) and deduplicates the store (`auto-optimise-store`). To do it by hand:
 

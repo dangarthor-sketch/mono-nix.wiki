@@ -2,7 +2,7 @@
 
 # Panel de Ajustes
 
-Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes** del lanzador. Está pensado para cambiar lo de todos los días **sin tocar código ni reconstruir**.
+Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes** del lanzador. Está pensado para cambiar lo de todos los días **sin tocar código ni abrir la terminal**.
 
 ![Ajustes → Programas](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/settings.png)
 
@@ -13,13 +13,14 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | **Wi-Fi** | activar/desactivar, ver redes, conectar (con contraseña si hace falta) y desconectar |
 | **Bluetooth** | activar/desactivar, conectar, emparejar dispositivos nuevos y ver su batería. Busca solo mientras la sección está abierta |
 | **Sonido** | volumen y micrófono (clic en el icono = silenciar); salida y entrada predeterminadas |
-| **Pantalla** | brillo (si hay control), escala de cada monitor (100–200 %), **luz nocturna** (desactivada, de 20:00 a 7:00 o siempre, con su calidez) y salvapantallas por inactividad (5, 10, 15 o 30 min, o nunca; la pantalla se apaga 10 min después) |
-| **Apariencia** | fondo de pantalla (fotos y **fondos animados**), separación entre ventanas, esquinas redondeadas, transparencia de las ventanas sin foco, sombras y animaciones |
+| **Pantalla** | brillo (si hay control), escala, **resolución** y **orientación** (0°, 90°, 180°, 270°) de cada monitor; con varios, **encender o apagar** cada uno; **luz nocturna** (desactivada, de 20:00 a 7:00 o siempre, con su calidez) y salvapantallas por inactividad (5, 10, 15 o 30 min, o nunca; la pantalla se apaga 10 min después) |
+| **Apariencia** | fondo de pantalla (fotos y **fondos animados**, o **cualquier imagen o vídeo** del disco con *Elegir otra imagen o vídeo…*), **color de acento** (9 colores), **tamaño del texto** de la interfaz, **tamaño del dock**, separación entre ventanas, esquinas redondeadas, transparencia de las ventanas sin foco, sombras y animaciones |
+| **Dock e inicio** | **apps fijadas** (ordenar con ◀ ▶ o quitarlas), **apps que se abren al iniciar sesión** y un buscador para añadir apps a cualquiera de las dos listas |
 | **Ratón y teclado** | velocidad del touchpad y del ratón, tocar para hacer clic, desplazamiento natural, desactivar el touchpad al escribir, distribución del teclado y Bloq Num |
 | **Notificaciones** | **No molestar** (los avisos no salen, salvo los urgentes), mostrar la última otra vez, cerrar todas y las recientes |
 | **Barra y reloj** | reloj de 24 h o 12 h, con segundos o sin ellos, con fecha o sin ella; mostrar u ocultar CPU, RAM y disco en la barra |
 | **Energía** | batería y tiempo restante; modo Ahorro, Equilibrado o Rendimiento (`power-profiles-daemon`) |
-| **Programas** | todo lo instalado, ordenado por tamaño o nombre, con buscador; cuánto liberarías al quitar cada uno y botón **Quitar** (ver abajo) |
+| **Programas** | **Instalar programas** (abre Discover, con Flathub), todo lo instalado ordenado por tamaño o nombre, con buscador; cuánto liberarías al quitar cada uno y botón **Quitar** (ver abajo) |
 | **Almacenamiento** | espacio libre de cada disco, **qué ocupa cada carpeta** (pulsa para entrar), vaciar la papelera y borrar versiones antiguas del sistema |
 | **Sistema** | información del equipo, **idioma de la interfaz**, **actualizar el sistema**, copiar la información, ver los atajos de teclado, ajustes avanzados de KDE y restablecer |
 
@@ -29,8 +30,10 @@ Lista todo lo que hay instalado y, para cada programa, **cuánto espacio liberar
 
 En NixOS los programas se declaran en la configuración, así que **Quitar** borra el paquete de su lista en el archivo `.nix` (comentando la línea si se queda vacía). Arriba aparece entonces «Para quitar: …» con dos botones:
 
-- **Aplicar cambios**: abre una terminal con `sudo nixos-rebuild switch` (te pide la contraseña).
+- **Aplicar cambios**: hace `nixos-rebuild switch` sin abrir terminal. Te pide la contraseña en una ventana y el progreso sale ahí mismo (y en la barra); puedes seguir usando el equipo mientras.
 - **Deshacer el último**: devuelve el archivo a como estaba, uno a uno.
+
+Para **instalar**, **Instalar programas** abre **Discover**: apps de Flathub que se instalan al momento, sin contraseña ni reconstruir, y que luego aparecen aquí para quitarlas.
 
 No deja quitar las piezas del propio escritorio (lo de `modules/niri.nix`, `boot-theme.nix` y `gpu.nix`) ni lo que trae NixOS o Plasma. Lo instalado con **Flatpak** o `nix profile` se quita al momento. La primera vez tarda unos segundos en calcular los tamaños; después se guardan en `~/.cache/mono-nix`.
 
@@ -43,12 +46,22 @@ No deja quitar las piezas del propio escritorio (lo de `modules/niri.nix`, `boot
 - **Papelera**: cuánto ocupa y botón para vaciarla (hay que pulsarlo dos veces).
 - **Versiones antiguas del sistema**: cuánto guarda Nix en total frente a lo que usa el sistema actual. **Limpiar** borra las versiones de hace más de 7 días y actualiza el menú de arranque (pide la contraseña). Ver también [[Mantenimiento]].
 
+## Tareas de mantenimiento (sin terminal)
+
+**Actualizar el sistema** (Sistema o Programas), **Aplicar cambios** (Programas) y **Limpiar** (Almacenamiento) se hacen en segundo plano:
+
+- La contraseña la pide la ventana de polkit (con `run0`).
+- Debajo del botón sale una tarjeta con lo que está pasando; *Ver detalles* muestra el registro completo y *Cancelar* la para.
+- Mientras dura, la barra muestra un icono girando con el nombre de la tarea; al acabar llega un aviso.
+
+> No edites los archivos de Quickshell mientras una tarea está en marcha: Quickshell se recarga solo al guardar y la cortaría.
+
 ## Dónde se guarda
 
 | Archivo | Contenido |
 |---|---|
-| `~/.config/mono-nix/settings.json` | todo lo elegido en el panel |
-| `~/.config/niri/mono-settings.kdl` | lo que afecta a niri (ventanas, entrada, escala), generado desde lo anterior |
+| `~/.config/mono-nix/settings.json` | todo lo elegido en el panel (también apps fijadas, apps al iniciar, color de acento y tamaños) |
+| `~/.config/niri/mono-settings.kdl` | lo que afecta a niri (ventanas, entrada, pantallas, color de las pestañas), generado desde lo anterior |
 | `~/.config/mono-nix/wallpaper` | ruta del fondo elegido (la lee `mono-wallpaper`) |
 | `~/.config/mono-nix/idle-minutes` | minutos hasta el salvapantallas; la pantalla se apaga 10 min después (los lee `mono-idle`) |
 | `~/.cache/mono-nix/` | tamaños de los programas, miniaturas de los fondos animados y lo pendiente de aplicar en Programas |
@@ -97,5 +110,6 @@ Afecta a la barra, el dock, el lanzador y este panel. Los nombres de las apps vi
 
 - **Fuentes, impresoras, temas de las apps Qt, cuentas…**: **Ajustes avanzados de KDE** (botón en Sistema), que abre `systemsettings`.
 - **Mezclador por app**: clic derecho en el volumen de la barra (pavucontrol).
-- **Redes avanzadas** (VPN, IP fija): «Más ajustes de red» en el menú wifi de la barra, que abre `nmtui`.
-- **Instalar programas nuevos, atajos, idioma del sistema**: se cambian en el repo. Ver [[Personalización]]. (Quitar programas sí se puede desde **Programas**.)
+- **Redes avanzadas** (VPN, IP fija): «Más ajustes de red» en el menú wifi de la barra, que abre los ajustes de red de KDE. **Bluetooth avanzado**: «Más ajustes» en su menú.
+- **Monitor del sistema** (procesos, cerrar uno colgado): botón en los desplegables de CPU y RAM de la barra (Mission Center).
+- **Atajos, idioma del sistema, programas del propio sistema**: se cambian en el repo. Ver [[Personalización]]. (Las apps de Flathub se instalan desde **Programas → Instalar programas**.)

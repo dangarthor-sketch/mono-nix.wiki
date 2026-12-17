@@ -2,7 +2,7 @@
 
 # Settings panel
 
-Open it with the **gear on the dock** (right side) or the **Settings** button in the launcher. It's meant for everyday changes **without touching code or rebuilding**.
+Open it with the **gear on the dock** (right side) or the **Settings** button in the launcher. It's meant for everyday changes **without touching code or opening a terminal**.
 
 ![Settings → Programs](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/settings.png)
 
@@ -13,13 +13,14 @@ Open it with the **gear on the dock** (right side) or the **Settings** button in
 | **Wi-Fi** | turn on/off, list networks, connect (with password if needed), disconnect |
 | **Bluetooth** | turn on/off, connect, pair new devices, see their battery. It only scans while the section is open |
 | **Sound** | volume and microphone (click the icon to mute); default output and input |
-| **Display** | brightness (if supported), per-monitor scale (100–200 %), **night light** (off, 20:00 to 7:00 or always, with its warmth) and idle screensaver (5, 10, 15 or 30 min, or never; the screen turns off 10 min later) |
-| **Appearance** | wallpaper (photos and **animated wallpapers**), window gaps, rounded corners, transparency of unfocused windows, shadows and animations |
+| **Display** | brightness (if supported), per-monitor scale, **resolution** and **rotation** (0°, 90°, 180°, 270°); with several monitors, **turn each one on or off**; **night light** (off, 20:00 to 7:00 or always, with its warmth) and idle screensaver (5, 10, 15 or 30 min, or never; the screen turns off 10 min later) |
+| **Appearance** | wallpaper (photos and **animated wallpapers**, or **any image or video** on disk with *Choose another image or video…*), **accent color** (9 colors), interface **text size**, **dock size**, window gaps, rounded corners, transparency of unfocused windows, shadows and animations |
+| **Dock & startup** | **pinned apps** (reorder with ◀ ▶ or remove), **apps that open at login**, and a search box to add apps to either list |
 | **Mouse & keyboard** | touchpad and mouse speed, tap to click, natural scrolling, disable touchpad while typing, keyboard layout and Num Lock |
 | **Notifications** | **Do not disturb** (no pop-ups except urgent ones), show the last one again, dismiss all, and the recent ones |
 | **Bar & clock** | 24 h or 12 h clock, with or without seconds and date; show or hide CPU, RAM and disk in the bar |
 | **Power** | battery and remaining time; Power saver, Balanced or Performance mode (`power-profiles-daemon`) |
-| **Programs** | everything installed, sorted by size or name, with search; how much removing each one would free, and a **Remove** button (see below) |
+| **Programs** | **Install apps** (opens Discover, with Flathub), everything installed, sorted by size or name, with search; how much removing each one would free, and a **Remove** button (see below) |
 | **Storage** | free space on each disk, **what each folder takes** (click to go inside), empty the trash and delete old system versions |
 | **System** | machine info, **interface language**, **update the system**, copy the info, show the keyboard shortcuts, advanced KDE settings and reset |
 
@@ -29,8 +30,10 @@ Lists everything installed and, for each program, **how much space removing it w
 
 On NixOS programs are declared in the configuration, so **Remove** deletes the package from its list in the `.nix` file (commenting the line out if it ends up empty). A “To remove: …” box then appears at the top with two buttons:
 
-- **Apply changes**: opens a terminal running `sudo nixos-rebuild switch` (asks for your password).
+- **Apply changes**: runs `nixos-rebuild switch` without a terminal. It asks for your password in a window and shows progress right there (and in the bar); you can keep using the computer meanwhile.
 - **Undo the last one**: puts the file back as it was, one step at a time.
+
+To **install**, **Install apps** opens **Discover**: Flathub apps install instantly, with no password or rebuild, and then show up here to be removed.
 
 It won't remove pieces of the desktop itself (what's in `modules/niri.nix`, `boot-theme.nix` and `gpu.nix`) or what comes with NixOS or Plasma. Things installed with **Flatpak** or `nix profile` are removed right away. The first time it takes a few seconds to compute the sizes; after that they're cached in `~/.cache/mono-nix`.
 
@@ -43,12 +46,22 @@ It won't remove pieces of the desktop itself (what's in `modules/niri.nix`, `boo
 - **Trash**: how much it takes, and a button to empty it (click it twice).
 - **Old system versions**: how much Nix stores in total versus what the current system uses. **Clean up** deletes versions older than 7 days and updates the boot menu (asks for your password). See also [[Maintenance]].
 
+## Maintenance tasks (no terminal)
+
+**Update the system** (System or Programs), **Apply changes** (Programs) and **Clean up** (Storage) run in the background:
+
+- The password is asked by the polkit window (via `run0`).
+- A card under the button shows what's going on; *Show details* shows the full log and *Cancel* stops it.
+- While it runs, the bar shows a spinning icon with the task name; a notification arrives when it ends.
+
+> Don't edit the Quickshell files while a task is running: Quickshell reloads itself on save and would cut it off.
+
 ## Where it's stored
 
 | File | Contents |
 |---|---|
-| `~/.config/mono-nix/settings.json` | everything chosen in the panel |
-| `~/.config/niri/mono-settings.kdl` | the niri part (windows, input, scale), generated from the above |
+| `~/.config/mono-nix/settings.json` | everything chosen in the panel (also pinned apps, login apps, accent color and sizes) |
+| `~/.config/niri/mono-settings.kdl` | the niri part (windows, input, displays, tab color), generated from the above |
 | `~/.config/mono-nix/wallpaper` | path of the chosen wallpaper (read by `mono-wallpaper`) |
 | `~/.config/mono-nix/idle-minutes` | minutes until the screensaver; the screen turns off 10 min later (read by `mono-idle`) |
 | `~/.cache/mono-nix/` | program sizes, animated-wallpaper thumbnails and what's pending in Programs |
@@ -97,5 +110,6 @@ It affects the bar, dock, launcher and this panel. App names come from each app 
 
 - **Fonts, printers, Qt app themes, accounts…**: **Advanced KDE settings** (button under System), which opens `systemsettings`.
 - **Per-app mixer**: right-click the volume in the bar (pavucontrol).
-- **Advanced networking** (VPN, static IP): “More network settings” in the bar's Wi-Fi menu, which opens `nmtui`.
-- **Installing new programs, shortcuts, system language**: changed in the repo. See [[Customization]]. (Removing programs can be done from **Programs**.)
+- **Advanced networking** (VPN, static IP): “More network settings” in the bar's Wi-Fi menu, which opens KDE network settings. **Advanced Bluetooth**: “More settings” in its menu.
+- **System monitor** (processes, killing a frozen one): button in the bar's CPU and RAM menus (Mission Center).
+- **Shortcuts, system language, system-level programs**: changed in the repo. See [[Customization]]. (Flathub apps are installed from **Programs → Install apps**.)

@@ -22,6 +22,8 @@ They're defined in `home/niri.nix`, inside the `binds { … }` block.
 
 ## Windows
 
+The active window is **the one under the mouse** (without scrolling the view if it's only partly visible). With the keyboard, the mouse jumps to the window that gets focus.
+
 | Shortcut | Action |
 |---|---|
 | **Super+Q** | close window |
@@ -60,6 +62,10 @@ They're defined in `home/niri.nix`, inside the `binds { … }` block.
 | Shortcut | Action |
 |---|---|
 | **Print** / **Ctrl+Print** / **Alt+Print** | screenshot region / screen / window |
+| **Super+Shift+S** | screenshot region |
+| **Shift+Print** / **Ctrl+Shift+Print** | record an area / the screen (same shortcut again = stop) |
+| **Super+Shift+C** | color picker (copies `#rrggbb`) |
+| **Super+Ctrl+V** | Tools and clipboard history |
 | Volume and mute keys | volume (also when locked) |
 | Play / Next / Previous | `playerctl` |
 | Brightness keys | `brightnessctl` |

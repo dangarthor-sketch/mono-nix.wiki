@@ -30,14 +30,15 @@ A minimalist black-and-white NixOS desktop (with a touch of Nix blue), declared 
 ## What you get
 
 - **niri**: windows are laid out in columns that scroll horizontally; workspaces are stacked vertically. No overlapping and no rearranging.
-- **Bar**: workspaces, active window, **wallpaper** button (animated ones too), clock, CPU, RAM and disk (with graphs and processes), Wi-Fi, Bluetooth, volume and battery, with drop-down menus.
-- **Dock**: launcher on the left, pinned and open apps in the middle, Settings on the right. It hides itself when there are windows.
+- **Bar**: workspaces, active window, **wallpaper** button (animated ones too), clock, **Tools** (screenshots, screen recording, color picker and clipboard history), CPU, RAM and disk (with graphs and processes), Wi-Fi, Bluetooth, volume and battery, with drop-down menus.
+- **Dock**: launcher on the left, pinned and open apps in the middle, Settings on the right. It hides itself when there are windows. **Right-click** an app: new window, pin, open at login, move to another workspace, close… Pinned apps are **reordered by dragging**.
 - **Launcher**: search, favorites, recent apps, categories and a calculator, plus screensaver, log out, suspend, restart and shut down.
 - **Screensaver** (niri and KDE): the NixOS logo spinning in 3D with `fetch` when the computer is idle (on KDE after 5 min, before the lock screen) (or by hand from its launcher button, “Salvapantallas” in the app menu or `mono-screensaver`); moving the mouse or pressing a key dismisses it.
 - **Lock screen** (niri): swaylock with the Mono Nix theme, 5 minutes after the screensaver, on suspend or lid close, with **Super+Alt+L** or the launcher's “Lock” button.
 
   ![Screensaver](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/screensaver.gif)
-- **Settings panel**: Wi-Fi, Bluetooth, sound, display and night light, wallpaper, windows, mouse and keyboard, notifications, bar and clock, power, installed programs (size and remove), storage, updates and language. Changes apply instantly and are checked with `niri validate` before they're saved.
+- **Settings panel**: Wi-Fi, Bluetooth, sound, display (scale, resolution, rotation) and night light, wallpaper, **accent color** and sizes, windows, **dock & startup**, mouse and keyboard, notifications, bar and clock, power, installed programs (install with Discover, size and remove), storage, updates and language. Changes apply instantly and are checked with `niri validate` before they're saved.
+- **No terminal needed**: updating the system, applying changes and freeing space are done from Settings, with a password window and visible progress.
 - **Spanish and English interface**, following the system language or your choice.
 - **Full theme**: GRUB, SDDM, Plasma, kitty, Konsole, btop, fuzzel and mako share the same palette.
 - **Fully reproducible**: one `nixos-rebuild` gives you the same desktop on any PC.

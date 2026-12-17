@@ -75,6 +75,12 @@ Settings → Display → “Turn the screen off when idle”. The lock comes 5 m
 **I can't remove programs or update from Settings**
 The repo is in `/etc/nixos` (option A) and belongs to root. Copy it to your home folder: `sudo cp -r /etc/nixos ~/mono-nix && sudo chown -R $USER: ~/mono-nix`.
 
+**The bar, dock or Super key stop responding**
+Quickshell is stuck. Restart it: `qs kill; niri msg action spawn -- quickshell`. If a Settings task was running (update, clean up…), start it again afterwards.
+
+**“Clean up”, “Update” or “Apply changes” fail without asking for the password**
+They need the polkit agent (`polkit-kde-authentication-agent-1`, started by niri) and `run0` (systemd 256 or later). Click *Show details* on the task card to see the error.
+
 ## Getting help
 
 Open an [issue](https://github.com/dangarthor-sketch/mono-nix/issues) with:

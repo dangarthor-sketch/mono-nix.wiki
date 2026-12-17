@@ -75,6 +75,12 @@ Ajustes → Pantalla → «Apagar la pantalla si no se usa». El bloqueo va 5 mi
 **No puedo quitar programas ni actualizar desde Ajustes**
 El repo está en `/etc/nixos` (opción A) y es de root. Cópialo a tu carpeta: `sudo cp -r /etc/nixos ~/mono-nix && sudo chown -R $USER: ~/mono-nix`.
 
+**La barra, el dock o la tecla Super dejan de responder**
+Quickshell está bloqueado. Reinícialo: `qs kill; niri msg action spawn -- quickshell`. Si estaba en marcha una tarea de Ajustes (actualizar, limpiar…), vuelve a lanzarla después.
+
+**«Limpiar», «Actualizar» o «Aplicar cambios» fallan sin pedir la contraseña**
+Necesitan el agente de polkit (`polkit-kde-authentication-agent-1`, lo arranca niri) y `run0` (systemd 256 o posterior). Pulsa *Ver detalles* en la tarjeta de la tarea para ver el error.
+
 ## Pedir ayuda
 
 Abre un [issue](https://github.com/dangarthor-sketch/mono-nix/issues) con:
