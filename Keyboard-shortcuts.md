@@ -15,7 +15,7 @@ They're defined in `home/niri.nix`, inside the `binds { … }` block.
 | **Super+Shift+D** | fuzzel (list launcher) |
 | **Super+Enter** · **Ctrl+Alt+T** | terminal (kitty) |
 | **Super+E** | files (Dolphin) |
-| **Super+B** | browser (Brave) |
+| **Super+B** | browser (Firefox) |
 | **Super+K** | show shortcuts |
 
 > The Super tap works thanks to **keyd**. Pressed for less than 250 ms with no other key, Super sends F13, which opens the launcher. Held down, it's a normal Super key.

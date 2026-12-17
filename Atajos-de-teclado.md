@@ -15,7 +15,7 @@ Están definidos en `home/niri.nix`, en el bloque `binds { … }`.
 | **Super+Shift+D** | fuzzel (lanzador en lista) |
 | **Super+Enter** · **Ctrl+Alt+T** | terminal (kitty) |
 | **Super+E** | archivos (Dolphin) |
-| **Super+B** | navegador (Brave) |
+| **Super+B** | navegador (Firefox) |
 | **Super+K** | mostrar atajos |
 
 > El toque corto de Super funciona gracias a **keyd**. Si la pulsas menos de 250 ms sin otra tecla, envía F13, que abre el lanzador. Si la mantienes, sigue siendo Super normal.

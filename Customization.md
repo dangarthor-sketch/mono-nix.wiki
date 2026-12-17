@@ -28,7 +28,7 @@ The apps pinned out of the box are in `dotfiles/quickshell/Settings.qml`:
 
 ```qml
 property var pinned: [
-    "brave-browser",
+    "firefox",
     "spotify",
     "kitty",
     "org.kde.dolphin",

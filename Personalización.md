@@ -28,7 +28,7 @@ Las que vienen fijadas de serie están en `dotfiles/quickshell/Settings.qml`:
 
 ```qml
 property var pinned: [
-    "brave-browser",
+    "firefox",
     "spotify",
     "kitty",
     "org.kde.dolphin",
