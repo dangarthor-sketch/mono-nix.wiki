@@ -24,6 +24,10 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | **Almacenamiento** | espacio libre de cada disco, **qué ocupa cada carpeta** (pulsa para entrar), vaciar la papelera y borrar versiones antiguas del sistema |
 | **Sistema** | información del equipo, **idioma de la interfaz**, **actualizar el sistema**, copiar la información, ver los atajos de teclado, ajustes avanzados de KDE y restablecer |
 
+![Ajustes → Apariencia](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/appearance.png)
+
+![Ajustes → Dock e inicio](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/dock-settings.png)
+
 ## Programas
 
 Lista todo lo que hay instalado y, para cada programa, **cuánto espacio liberarías al quitarlo** (lo que solo usa él; lo que comparte con otros no cuenta). Pulsa uno para desplegar el detalle: el paquete, dónde está (por ejemplo `modules/common.nix, línea 128`) y los botones **Quitar** y **Abrir**.

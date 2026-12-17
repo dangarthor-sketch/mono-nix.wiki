@@ -61,6 +61,8 @@ Al principio cada ventana ocupa la pantalla entera (columna al 100 %). Pulsa **S
 
 Las apps fijadas y las que se abren al iniciar sesión también se eligen en **Ajustes → Dock e inicio**.
 
+![Menú de clic derecho del dock](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/dock-menu.png)
+
 ## El lanzador
 
 Se abre con un **toque corto de Super**, **Super+Espacio**, **Super+D** o el botón del dock o de la barra.
@@ -93,6 +95,8 @@ Las muestra **mako** arriba a la derecha y desaparecen a los 6 segundos; las cr�
 | **Super+Shift+S** | zona a elegir |
 
 Se copian al portapapeles y se guardan en `~/Imágenes/Capturas` (`~/Pictures/Screenshots` si el sistema está en inglés). También están en el botón **Herramientas** (󱁤) de la barra.
+
+![Herramientas](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/tools.png)
 
 ## Grabar la pantalla
 

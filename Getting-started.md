@@ -61,6 +61,8 @@ By default each window takes the whole screen (100 % column). Press **Super+R** 
 
 Pinned apps and apps that open at login can also be chosen in **Settings → Dock & startup**.
 
+![Dock right-click menu](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/dock-menu.png)
+
 ## The launcher
 
 Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the button on the dock or bar.
@@ -93,6 +95,8 @@ Open it with a **short tap of Super**, **Super+Space**, **Super+D**, or the butt
 | **Super+Shift+S** | a region you choose |
 
 They're copied to the clipboard and saved in `~/Pictures/Screenshots` (`~/Imágenes/Capturas` if the system is in Spanish). They're also in the bar's **Tools** button (󱁤).
+
+![Tools](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/tools.png)
 
 ## Recording the screen
 

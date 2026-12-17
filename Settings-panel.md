@@ -24,6 +24,10 @@ Open it with the **gear on the dock** (right side) or the **Settings** button in
 | **Storage** | free space on each disk, **what each folder takes** (click to go inside), empty the trash and delete old system versions |
 | **System** | machine info, **interface language**, **update the system**, copy the info, show the keyboard shortcuts, advanced KDE settings and reset |
 
+![Settings → Appearance](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/appearance.png)
+
+![Settings → Dock & startup](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/dock-settings.png)
+
 ## Programs
 
 Lists everything installed and, for each program, **how much space removing it would free** (what only it uses; what it shares with others doesn't count). Click one to expand the details: the package, where it is (e.g. `modules/common.nix, line 128`) and the **Remove** and **Open** buttons.
