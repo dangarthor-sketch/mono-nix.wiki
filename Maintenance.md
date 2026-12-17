@@ -29,6 +29,17 @@ git commit -am "Update flake.lock"
 
 `flake.lock` pins exact versions: until you update it, rebuilding always produces the same system. To update just one input: `nix flake update nixpkgs`.
 
+### Checking for updates (automatic)
+
+When you log in to niri, as soon as there's internet, a window opens on the **last workspace** (4), without stealing focus, and checks:
+
+- the flake inputs (`nixpkgs`, `home-manager`…) against the latest on GitHub;
+- the **kernel**: the running one against the one nixpkgs ships;
+- the **git repo**: commits on GitHub not pulled yet (e.g. from another machine), unpushed commits and uncommitted changes;
+- **Flatpak** apps.
+
+If there's something, a notification arrives (*Show* takes you to the window) and the window offers to pull from git, update the system (and commit the new `flake.lock`), update Flatpak or all of it. If everything is up to date, it closes by itself. By hand: **Settings → System → Check for updates** or `mono-updates-window now`. The script is `dotfiles/quickshell/scripts/mono-updates.sh`.
+
 ### Getting Mono Nix updates
 
 If you cloned this repo and want the latest changes:
