@@ -22,6 +22,7 @@ Open it with the **gear on the dock** (right side) or the **Settings** button in
 | **Power** | battery and remaining time; Power saver, Balanced or Performance mode (`power-profiles-daemon`) |
 | **Programs** | **Install apps** (opens Discover, with Flathub), everything installed, sorted by size or name, with search; how much removing each one would free, and a **Remove** button (see below) |
 | **Storage** | free space on each disk, **what each folder takes** (click to go inside), empty the trash and delete old system versions |
+| **Users** | **add users**, make them administrators or not, **change passwords** and delete them (keeping their files or not); **shared programs** (see below) |
 | **System** | machine info, **interface language**, **update the system**, copy the info, show the keyboard shortcuts, advanced KDE settings and reset |
 
 ![Settings → Appearance](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/en/appearance.png)
@@ -40,6 +41,12 @@ On NixOS programs are declared in the configuration, so **Remove** deletes the p
 To **install**, **Install apps** opens **Discover**: Flathub apps install instantly, with no password or rebuild, and then show up here to be removed.
 
 It won't remove pieces of the desktop itself (what's in `modules/niri.nix`, `boot-theme.nix` and `gpu.nix`) or what comes with NixOS or Plasma. Things installed with **Flatpak** or `nix profile` are removed right away. The first time it takes a few seconds to compute the sizes; after that they're cached in `~/.cache/mono-nix`.
+
+## Users
+
+One account per person, all with the same Mono Nix desktop. New users are stored in `hosts/<host>/users.json` (read by `modules/users.nix`) and created when you press **Apply changes**, which rebuilds the system through the password window. Passwords never go into the repo: they're kept hashed until applied and set with `chpasswd` (`users.mutableUsers = true`). Only the account that owns the repo can add or remove users; changing a password takes effect immediately.
+
+**Shared programs.** Whatever someone installs just for themselves (user Flatpak, `nix profile`, an AppImage with its `.desktop`…) shows up for everyone else in the launcher under **From other users**. Opening it asks for the **owner's password**, and it runs with the owner's account (their files and settings) inside your session. While it's open, that account can access your screen and sound; access is removed when it closes. It can be turned off in Settings → Users → *Let others use my programs*.
 
 ## Storage
 

@@ -22,6 +22,7 @@ Se abre con el **engranaje del dock** (a la derecha) o con el botón **Ajustes**
 | **Energía** | batería y tiempo restante; modo Ahorro, Equilibrado o Rendimiento (`power-profiles-daemon`) |
 | **Programas** | **Instalar programas** (abre Discover, con Flathub), todo lo instalado ordenado por tamaño o nombre, con buscador; cuánto liberarías al quitar cada uno y botón **Quitar** (ver abajo) |
 | **Almacenamiento** | espacio libre de cada disco, **qué ocupa cada carpeta** (pulsa para entrar), vaciar la papelera y borrar versiones antiguas del sistema |
+| **Usuarios** | **añadir usuarios**, hacerlos administradores o no, **cambiar contraseñas** y eliminarlos (conservando sus archivos o no); **programas compartidos** (ver abajo) |
 | **Sistema** | información del equipo, **idioma de la interfaz**, **actualizar el sistema**, copiar la información, ver los atajos de teclado, ajustes avanzados de KDE y restablecer |
 
 ![Ajustes → Apariencia](https://raw.githubusercontent.com/dangarthor-sketch/mono-nix/main/screenshots/appearance.png)
@@ -40,6 +41,12 @@ En NixOS los programas se declaran en la configuración, así que **Quitar** bor
 Para **instalar**, **Instalar programas** abre **Discover**: apps de Flathub que se instalan al momento, sin contraseña ni reconstruir, y que luego aparecen aquí para quitarlas.
 
 No deja quitar las piezas del propio escritorio (lo de `modules/niri.nix`, `boot-theme.nix` y `gpu.nix`) ni lo que trae NixOS o Plasma. Lo instalado con **Flatpak** o `nix profile` se quita al momento. La primera vez tarda unos segundos en calcular los tamaños; después se guardan en `~/.cache/mono-nix`.
+
+## Usuarios
+
+Cada persona con su cuenta y el mismo escritorio Mono Nix. Los usuarios nuevos se guardan en `hosts/<equipo>/users.json` (lo lee `modules/users.nix`) y se crean al pulsar **Aplicar cambios**, que reconstruye el sistema con la ventana de contraseña. Las contraseñas no van al repo: se guardan cifradas hasta aplicar y se ponen con `chpasswd` (`users.mutableUsers = true`). Solo la cuenta dueña del repo puede añadir o quitar usuarios; cambiar una contraseña es inmediato.
+
+**Programas compartidos.** Lo que alguien instala solo para sí (Flatpak de usuario, `nix profile`, AppImage con su `.desktop`…) aparece a los demás en el lanzador, en **De otros usuarios**. Para abrirlo hay que escribir la **contraseña del dueño**, y se abre con su cuenta (sus archivos y sus ajustes) dentro de tu sesión. Mientras está abierto, esa cuenta tiene acceso a tu pantalla y tu sonido; se retira al cerrarlo. Se puede desactivar en Ajustes → Usuarios → *Dejar que los demás usen mis programas*.
 
 ## Almacenamiento
 
