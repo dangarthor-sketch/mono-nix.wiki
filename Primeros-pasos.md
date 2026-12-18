@@ -111,4 +111,14 @@ En **Herramientas** (󱁤): *Grabar zona* o *Grabar pantalla*. También con **Sh
 
 **Super+Enter** o **Ctrl+Alt+T** abren **kitty**. No hace falta para el día a día: instalar, actualizar, liberar espacio, redes, Bluetooth y monitor del sistema están en Ajustes y en la barra. Al abrirse muestra `fetch` con la información del sistema. Comandos útiles que ya están instalados: `btop` (monitor), `z carpeta` (saltar a directorios), `lazygit`, `tldr comando`.
 
+## Editor de texto
+
+El editor predeterminado es **VS Code**: los archivos de texto se abren con él al hacer doble clic, y también lo usan `git commit`, `sudoedit` y cualquier programa que pida un editor (`$EDITOR`). Se ha elegido porque es el más sencillo para empezar: menús, ratón, `Ctrl+S` para guardar y `Ctrl+Z` para deshacer, como en cualquier programa.
+
+**vim** (y **neovim**) también vienen instalados para quien los prefiera. Son más rápidos una vez que te acostumbras, pero tienen modos y atajos propios que al principio confunden. Si te quedas atrapado dentro de vim: pulsa `Esc`, escribe `:q!` y Enter para salir sin guardar (`:wq` guarda y sale). Para aprender lo básico, ejecuta `vimtutor`.
+
+Para que **vim** sea el predeterminado, edita `home/shell.nix`: cambia `"code --wait"` por `"vim"` en las variables `EDITOR`, `VISUAL` y `SUDO_EDITOR`, y `editor = "code.desktop"` por `editor = "vim.desktop"`. Después reconstruye y vuelve a iniciar sesión.
+
+> El `--wait` de `code --wait` hace que el comando espere a que cierres la pestaña. Sin él, `git commit` y `sudoedit` creerían que ya has terminado de editar.
+
 Siguiente: [[Atajos de teclado]] · [[Panel de Ajustes]]

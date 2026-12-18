@@ -111,4 +111,14 @@ In **Tools** (󱁤): *Record area* or *Record screen*. Also **Shift+Print** (are
 
 **Super+Enter** or **Ctrl+Alt+T** opens **kitty** (not needed day to day: installing, updating, freeing space, networks, Bluetooth and the system monitor are in Settings and the bar), which shows system info with `fetch` when it opens. Useful tools already installed: `btop` (monitor), `z folder` (jump to directories), `lazygit`, `tldr command`.
 
+## Text editor
+
+The default editor is **VS Code**: text files open with it on double click, and it is also what `git commit`, `sudoedit` and any program that asks for an editor (`$EDITOR`) use. It was chosen because it is the easiest to start with: menus, mouse, `Ctrl+S` to save and `Ctrl+Z` to undo, like any other app.
+
+**vim** (and **neovim**) are installed too for those who prefer them. They are faster once you get used to them, but they have their own modes and shortcuts that are confusing at first. If you get stuck inside vim: press `Esc`, type `:q!` and Enter to quit without saving (`:wq` saves and quits). To learn the basics, run `vimtutor`.
+
+To make **vim** the default, edit `home/shell.nix`: change `"code --wait"` to `"vim"` in the `EDITOR`, `VISUAL` and `SUDO_EDITOR` variables, and `editor = "code.desktop"` to `editor = "vim.desktop"`. Then rebuild and log in again.
+
+> The `--wait` in `code --wait` makes the command wait until you close the tab. Without it, `git commit` and `sudoedit` would think you had already finished editing.
+
 Next: [[Keyboard shortcuts]] · [[Settings panel]]
