@@ -109,11 +109,12 @@ window-rule {
 
 You can find a window's `app-id` with `niri msg windows`.
 
-## Default and SDDM wallpaper
+## Default wallpaper, GRUB and SDDM
 
 - **Default**: `wallpaper` at the top of `home/niri.nix`.
-- **SDDM and GRUB**: `modules/boot-theme.nix`, using images from `dotfiles/`.
-- To generate new wallpapers in the same style: `scripts/gen_wave.py` and `scripts/gen_lock.py`.
+- **GRUB and SDDM**: they share a look (the glass NixOS snowflake and a glass card on the left). GRUB lives in `dotfiles/grub-theme/` and SDDM has its own QML theme in `dotfiles/sddm-theme/` (clock, user, password, session and power buttons; Spanish or English text depending on the system language). `modules/boot-theme.nix` enables them.
+- To try SDDM without logging out: `sddm-greeter-qt6 --test-mode --theme dotfiles/sddm-theme` (from the repo root). The accent color and background are set in `dotfiles/sddm-theme/theme.conf`.
+- To generate new wallpapers in the same style: `scripts/gen_wave.py` (desktop), `scripts/gen_lock.py` (lock screen) and `scripts/gen_boot.py` (GRUB and SDDM).
 
 ## KDE Plasma (meant for PC, and fallback)
 

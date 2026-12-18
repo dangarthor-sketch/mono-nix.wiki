@@ -92,7 +92,7 @@ Change it in **Appearance** or, quicker, with the **button to the left of the cl
 - the images in **`~/Pictures/Wallpapers`** (JPG, PNG or WebP; `~/Imágenes/Fondos` on a Spanish system);
 - the videos and GIFs in **`~/Videos/Wallpapers`** (`~/Vídeos/Fondos` in Spanish; MP4, WebM, MKV, MOV…): these are **animated wallpapers**, played muted and looped with `mpvpaper`. They use some CPU and battery.
 
-Files with `lock` in their name don't appear; those are for SDDM. Click a thumbnail to switch.
+Files with `lock` in their name don't appear; those are for the lock screen. Click a thumbnail to switch.
 
 ## Night light
 

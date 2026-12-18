@@ -28,7 +28,7 @@ flake.nix
 |---|---|
 | `common.nix` | boot, network, locale and time zone, keyboard, Plasma 6 and SDDM, audio, user, packages, flakes, weekly automatic cleanup (`nix.gc`, deletes generations older than 14 days), zram, Flatpak, KDE Connect |
 | `niri.nix` | `programs.niri`, default session, polkit, UPower, udisks2, power-profiles-daemon, Bluetooth, NetworkManager, PipeWire, XDG portals, Nerd Font and the session's programs |
-| `boot-theme.nix` | GRUB theme and SDDM background and font |
+| `boot-theme.nix` | GRUB and SDDM themes |
 | `artcraft.nix` | ArtCraft office apps (WordCraft, GridCraft, DeckCraft, PdfCraft, DesignCraft) from their official AppImages |
 
 ## `home/`
@@ -45,8 +45,9 @@ flake.nix
 | Folder | Contents |
 |---|---|
 | `quickshell/` | the whole niri-session interface (see below) |
-| `wallpapers/` | wallpapers; those with `lock` are for SDDM |
+| `wallpapers/` | wallpapers; those with `lock` are for the lock screen |
 | `grub-theme/` | GRUB theme |
+| `sddm-theme/` | SDDM theme (QML) |
 | `plasma-theme/`, `color-schemes/`, `kwin-effect/`, `konsole/` | Plasma theme |
 | `plasmoid-usage/` | Plasma plasmoid: CPU, RAM and disk usage as icon + % |
 | `kitty/`, `btop/`, `fastfetch/` | terminal theme and its tools |
@@ -81,7 +82,7 @@ qs ipc call tools run shot-area # shot-screen · shot-window · rec-area · rec-
 
 ## `scripts/`
 
-Python generators for the wave wallpaper, the SDDM background and GRUB images, and the Plasma panel theme. Only needed if you want to rebuild the theme.
+Python generators for the wave wallpaper, the lock background, the GRUB and SDDM art (`gen_boot.py`) and the Plasma panel theme. Only needed if you want to rebuild the theme.
 
 ## Files created while using the system
 

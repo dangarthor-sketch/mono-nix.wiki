@@ -92,7 +92,7 @@ Se cambian en **Apariencia** o, más rápido, con el **botón que hay a la izqui
 - las imágenes de **`~/Imágenes/Fondos`** (JPG, PNG o WebP; `~/Pictures/Wallpapers` si el sistema está en inglés);
 - los vídeos y GIF de **`~/Vídeos/Fondos`** (`~/Videos/Wallpapers` en inglés; MP4, WebM, MKV, MOV…): son **fondos animados**, se ven sin sonido y en bucle con `mpvpaper`. Gastan algo de procesador y batería.
 
-Los archivos con `lock` en el nombre no aparecen, porque son los de SDDM. Clic en una miniatura para cambiar el fondo.
+Los archivos con `lock` en el nombre no aparecen, porque son los de la pantalla de bloqueo. Clic en una miniatura para cambiar el fondo.
 
 ## Luz nocturna
 

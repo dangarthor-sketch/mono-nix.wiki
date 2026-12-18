@@ -28,7 +28,7 @@ flake.nix
 |---|---|
 | `common.nix` | arranque, red, idioma y zona horaria, teclado, Plasma 6 y SDDM, sonido, usuario, paquetes, flakes, limpieza automática semanal (`nix.gc`, borra generaciones de más de 14 días), zram, Flatpak, KDE Connect |
 | `niri.nix` | `programs.niri`, sesión por defecto, polkit, UPower, udisks2, power-profiles-daemon, Bluetooth, NetworkManager, PipeWire, portales XDG, fuente Nerd Font y los programas de la sesión |
-| `boot-theme.nix` | tema de GRUB y fondo y fuente de SDDM |
+| `boot-theme.nix` | temas de GRUB y SDDM |
 | `artcraft.nix` | ofimática ArtCraft (WordCraft, GridCraft, DeckCraft, PdfCraft, DesignCraft) a partir de sus AppImage oficiales |
 
 ## `home/`
@@ -45,8 +45,9 @@ flake.nix
 | Carpeta | Contenido |
 |---|---|
 | `quickshell/` | toda la interfaz de la sesión niri (ver abajo) |
-| `wallpapers/` | fondos; los que llevan `lock` son para SDDM |
+| `wallpapers/` | fondos; los que llevan `lock` son para la pantalla de bloqueo |
 | `grub-theme/` | tema de GRUB |
+| `sddm-theme/` | tema de SDDM (QML) |
 | `plasma-theme/`, `color-schemes/`, `kwin-effect/`, `konsole/` | tema de Plasma |
 | `plasmoid-usage/` | plasmoide de Plasma: uso de CPU, RAM y disco como icono + % |
 | `kitty/`, `btop/`, `fastfetch/` | tema de la terminal y sus programas |
@@ -81,7 +82,7 @@ qs ipc call tools run shot-area # shot-screen · shot-window · rec-area · rec-
 
 ## `scripts/`
 
-Generadores en Python del fondo de onda, del fondo de SDDM y las imágenes de GRUB, y del tema de panel de Plasma. Solo hacen falta si quieres rehacer el tema.
+Generadores en Python del fondo de onda, del fondo de bloqueo, del arte de GRUB y SDDM (`gen_boot.py`) y del tema de panel de Plasma. Solo hacen falta si quieres rehacer el tema.
 
 ## Archivos que se crean al usar el sistema
 
