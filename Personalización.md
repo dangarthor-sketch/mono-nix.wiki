@@ -112,7 +112,7 @@ El `app-id` de una ventana se ve con `niri msg windows`.
 ## Fondo de pantalla por defecto, GRUB y SDDM
 
 - **Por defecto**: `wallpaper` al principio de `home/niri.nix`.
-- **GRUB y SDDM**: comparten estética (el copo de NixOS en cristal y una tarjeta de cristal a la izquierda). GRUB está en `dotfiles/grub-theme/` y SDDM tiene su propio tema QML en `dotfiles/sddm-theme/` (reloj, usuario, contraseña, sesión y botones de energía; textos en español o inglés según el idioma del sistema). Los activa `modules/boot-theme.nix`.
+- **GRUB y SDDM**: comparten estética (el copo de NixOS en cristal y una tarjeta de cristal a la izquierda). GRUB está en `dotfiles/grub-theme/` y SDDM tiene su propio tema QML en `dotfiles/sddm-theme/` (reloj, usuario, contraseña, sesión y botones de energía; textos en español o inglés según el idioma del sistema; en GRUB, según `i18n.defaultLocale` al reconstruir). Los activa `modules/boot-theme.nix`.
 - Para probar SDDM sin cerrar sesión: `sddm-greeter-qt6 --test-mode --theme dotfiles/sddm-theme` (desde la raíz del repo). El color de acento y el fondo se cambian en `dotfiles/sddm-theme/theme.conf`.
 - Para generar fondos nuevos con la misma estética: `scripts/gen_wave.py` (escritorio), `scripts/gen_lock.py` (pantalla de bloqueo) y `scripts/gen_boot.py` (GRUB y SDDM).
 
