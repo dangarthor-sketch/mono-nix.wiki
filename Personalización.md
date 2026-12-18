@@ -112,6 +112,7 @@ El `app-id` de una ventana se ve con `niri msg windows`.
 ## Fondo de pantalla por defecto, GRUB y SDDM
 
 - **Por defecto**: `wallpaper` al principio de `home/niri.nix`.
+- **Imagen del día**: `mono-potd` (en `home/niri.nix`) baja la imagen del día de Firefox (Wikimedia) a `~/.cache/mono-nix/potd/` y mira cada hora si hay una nueva. En niri sale en la lista de fondos como «Imagen del día»; en Plasma se pone sola (copia con fecha en `~/.local/share/wallpapers`) y deja de cambiarse si eliges otro fondo en KDE.
 - **GRUB y SDDM**: comparten estética (el copo de NixOS en cristal y una tarjeta de cristal a la izquierda). GRUB está en `dotfiles/grub-theme/` y SDDM tiene su propio tema QML en `dotfiles/sddm-theme/` (reloj, usuario, contraseña, sesión y botones de energía; textos en español o inglés según el idioma del sistema; en GRUB, según `i18n.defaultLocale` al reconstruir). Los activa `modules/boot-theme.nix`.
 - Para probar SDDM sin cerrar sesión: `sddm-greeter-qt6 --test-mode --theme dotfiles/sddm-theme` (desde la raíz del repo). El color de acento y el fondo se cambian en `dotfiles/sddm-theme/theme.conf`.
 - Para generar fondos nuevos con la misma estética: `scripts/gen_wave.py` (escritorio), `scripts/gen_lock.py` (pantalla de bloqueo) y `scripts/gen_boot.py` (GRUB y SDDM).
