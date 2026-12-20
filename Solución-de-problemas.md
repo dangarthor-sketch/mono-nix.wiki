@@ -61,7 +61,7 @@ Ajustes → Sistema → Idioma de la interfaz. En «Automático» sigue a `LANG`
 niri usa `xwayland-satellite`, que debe estar en el PATH (viene en `modules/niri.nix`). Comprueba `which xwayland-satellite`.
 
 **Las apps de KDE o Qt se ven con otro tema**
-La sesión niri exporta `QT_QPA_PLATFORMTHEME=kde`. Cambia el tema de las apps desde **Ajustes avanzados de KDE → Colores y temas**.
+La sesión niri exporta `QT_QPA_PLATFORMTHEME=kde` y cada reconstrucción vuelve a poner los colores MonoNix en `~/.config/kdeglobals` (`monoQtTheme` en `home/niri.nix`). Si se ven mal, reconstruye y vuelve a abrir la app.
 
 **No hay sonido o falta un dispositivo**
 Menú de sonido de la barra → elige la salida. Para más control, clic derecho en el volumen (pavucontrol). Desde la terminal: `wpctl status`.

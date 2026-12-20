@@ -12,12 +12,12 @@ flake.nix
 └── home-manager → home/default.nix        ← your user
     ├── home/shell.nix                     ← bash, kitty, btop, fastfetch…
     ├── home/niri.nix                      ← config.kdl, fuzzel, mako, mono-* scripts
-    └── home/kde.nix                       ← Plasma (plasma-manager)
+    └── home/vscode.nix                    ← VS Code
 ```
 
 ## `flake.nix`
 
-- **Inputs**: `nixpkgs` (`nixos-26.11` branch), `home-manager` (`release-26.11`), `plasma-manager` and `fetch`. Exact versions are pinned in `flake.lock`.
+- **Inputs**: `nixpkgs` (`nixos-26.11` branch), `home-manager` (`release-26.11`), `fetch`. Exact versions are pinned in `flake.lock`.
 - `user`: your username, passed to every module as an argument.
 - `mkHost "name"`: builds a system from `hosts/name/configuration.nix` plus home-manager.
 - Output: `nixosConfigurations.escritorio`, hence the `.#escritorio` in commands. (*Escritorio* is Spanish for “desktop”.)
@@ -26,7 +26,7 @@ flake.nix
 
 | File | Contents |
 |---|---|
-| `common.nix` | boot, network, locale and time zone, keyboard, Plasma 6 and SDDM, audio, user, packages, flakes, weekly automatic cleanup (`nix.gc`, deletes generations older than 14 days), zram, Flatpak, KDE Connect |
+| `common.nix` | boot, network, locale and time zone, keyboard, SDDM, audio, user, packages, flakes, weekly automatic cleanup (`nix.gc`, deletes generations older than 14 days), zram, Flatpak, KDE Connect |
 | `niri.nix` | `programs.niri`, default session, polkit, UPower, udisks2, power-profiles-daemon, Bluetooth, NetworkManager, PipeWire, XDG portals, Nerd Font and the session's programs |
 | `boot-theme.nix` | GRUB and SDDM themes |
 | `artcraft.nix` | ArtCraft office apps (WordCraft, GridCraft, DeckCraft, PdfCraft, DesignCraft) from their official AppImages |
@@ -38,7 +38,6 @@ flake.nix
 | `default.nix` | imports the rest; user, home folder and `fetch` |
 | `shell.nix` | bash (zoxide, fetch on open), kitty, btop and fastfetch with the theme |
 | `niri.nix` | full `config.kdl` (input, layout, rules, binds), Quickshell link, `mono-wallpaper`, `mono-idle`, `mono-screensaver`, fuzzel and mako |
-| `kde.nix` | Plasma theme, panels, shortcuts and effects |
 
 ## `dotfiles/`
 
@@ -48,8 +47,7 @@ flake.nix
 | `wallpapers/` | wallpapers; those with `lock` are for the lock screen |
 | `grub-theme/` | GRUB theme |
 | `sddm-theme/` | SDDM theme (QML) |
-| `plasma-theme/`, `color-schemes/`, `kwin-effect/`, `konsole/` | Plasma theme |
-| `plasmoid-usage/` | Plasma plasmoid: CPU, RAM and disk usage as icon + % |
+| `color-schemes/` | MonoNix colors for Qt/KDE apps (Dolphin, Kate…) |
 | `kitty/`, `btop/`, `fastfetch/` | terminal theme and its tools |
 
 ### `dotfiles/quickshell/`
@@ -82,7 +80,7 @@ qs ipc call tools run shot-area # shot-screen · shot-window · rec-area · rec-
 
 ## `scripts/`
 
-Python generators for the wave wallpaper, the lock background, the GRUB and SDDM art (`gen_boot.py`) and the Plasma panel theme. Only needed if you want to rebuild the theme.
+Python generators for the wave wallpaper, the lock background and the GRUB and SDDM art (`gen_boot.py`). Only needed if you want to rebuild the theme.
 
 ## Files created while using the system
 

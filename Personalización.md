@@ -56,7 +56,7 @@ El **color de acento**, el **tamaño del texto** y el **tamaño del dock** se el
 | `nix` / `nixDark` | acento (el elegido en `accents`; azul Nix por defecto) | `#7ebae4` / `#5277c3` |
 | `barHeight`, `dockSize`, `fontSize` | tamaños | 32, 56, 10 |
 
-La misma paleta está repetida al principio de `home/niri.nix` (fuzzel, mako) y en `home/kde.nix` (Plasma).
+La misma paleta está repetida al principio de `home/niri.nix` (fuzzel, mako).
 
 ## Editar la interfaz en vivo
 
@@ -112,14 +112,14 @@ El `app-id` de una ventana se ve con `niri msg windows`.
 ## Fondo de pantalla por defecto, GRUB y SDDM
 
 - **Por defecto**: `wallpaper` al principio de `home/niri.nix`.
-- **Imagen del día**: `mono-potd` (en `home/niri.nix`) baja la imagen del día de Firefox (Wikimedia) a `~/.cache/mono-nix/potd/` y mira cada hora si hay una nueva. En niri sale en la lista de fondos como «Imagen del día»; en Plasma se pone sola (copia con fecha en `~/.local/share/wallpapers`) y deja de cambiarse si eliges otro fondo en KDE.
+- **Imagen del día**: `mono-potd` (en `home/niri.nix`) baja la imagen del día de Firefox (Wikimedia) a `~/.cache/mono-nix/potd/` y mira cada hora si hay una nueva. Sale en la lista de fondos como «Imagen del día».
 - **GRUB y SDDM**: comparten estética (el copo de NixOS en cristal y una tarjeta de cristal a la izquierda). GRUB está en `dotfiles/grub-theme/` y SDDM tiene su propio tema QML en `dotfiles/sddm-theme/` (reloj, usuario, contraseña, sesión y botones de energía; textos en español o inglés según el idioma del sistema; en GRUB, según `i18n.defaultLocale` al reconstruir). Los activa `modules/boot-theme.nix`.
 - Para probar SDDM sin cerrar sesión: `sddm-greeter-qt6 --test-mode --theme dotfiles/sddm-theme` (desde la raíz del repo). El color de acento y el fondo se cambian en `dotfiles/sddm-theme/theme.conf`.
 - Para generar fondos nuevos con la misma estética: `scripts/gen_wave.py` (escritorio), `scripts/gen_lock.py` (pantalla de bloqueo) y `scripts/gen_boot.py` (GRUB y SDDM).
 
-## KDE Plasma (pensado para PC y de respaldo)
+## Apps Qt/KDE
 
-`home/kde.nix` configura Plasma con **plasma-manager**: tema, barra de tareas flotante abajo (con un plasmoide propio para el uso de CPU, RAM y disco, `dotfiles/plasmoid-usage`), panel autoocultable arriba con el selector de escritorios, atajos y escritorios virtuales. Si nunca usas Plasma, puedes quitarlo: elimina `./kde.nix` de `home/default.nix` y `services.desktopManager.plasma6` de `modules/common.nix`. Ten en cuenta que niri sigue usando apps de KDE (Dolphin, polkit-kde-agent, systemsettings), que se instalan aparte en `modules/niri.nix`.
+Dolphin, Kate, los Ajustes del sistema y las demás apps Qt usan los colores de `dotfiles/color-schemes/MonoNix.colors`: `home/niri.nix` (`monoQtTheme`) los escribe en `~/.config/kdeglobals` en cada reconstrucción, junto con los iconos Breeze oscuros y kitty como terminal. Si quieres otro esquema, cámbialo ahí.
 
 ## Añadir otro equipo
 

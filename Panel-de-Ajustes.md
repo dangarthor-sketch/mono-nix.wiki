@@ -40,7 +40,7 @@ En NixOS los programas se declaran en la configuración, así que **Quitar** bor
 
 Para **instalar**, **Instalar programas** abre **Discover**: apps de Flathub que se instalan al momento, sin contraseña ni reconstruir, y que luego aparecen aquí para quitarlas.
 
-No deja quitar las piezas del propio escritorio (lo de `modules/niri.nix`, `boot-theme.nix` y `gpu.nix`) ni lo que trae NixOS o Plasma. Lo instalado con **Flatpak** o `nix profile` se quita al momento. La primera vez tarda unos segundos en calcular los tamaños; después se guardan en `~/.cache/mono-nix`.
+No deja quitar las piezas del propio escritorio (lo de `modules/niri.nix`, `boot-theme.nix` y `gpu.nix`) ni lo que trae NixOS. Lo instalado con **Flatpak** o `nix profile` se quita al momento. La primera vez tarda unos segundos en calcular los tamaños; después se guardan en `~/.cache/mono-nix`.
 
 ## Usuarios
 

@@ -61,7 +61,7 @@ Settings → System → Interface language. “Automatic” follows `LANG` (`ech
 niri uses `xwayland-satellite`, which must be on the PATH (it's in `modules/niri.nix`). Check `which xwayland-satellite`.
 
 **KDE/Qt apps use a different theme**
-The niri session exports `QT_QPA_PLATFORMTHEME=kde`. Change the app theme in **Advanced KDE settings → Colors & Themes**.
+The niri session exports `QT_QPA_PLATFORMTHEME=kde` and every rebuild writes the MonoNix colors back to `~/.config/kdeglobals` (`monoQtTheme` in `home/niri.nix`). If they look wrong, rebuild and reopen the app.
 
 **No sound, or a device is missing**
 Bar sound menu → choose the output. For more control, right-click the volume (pavucontrol). From a terminal: `wpctl status`.

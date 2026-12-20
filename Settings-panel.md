@@ -40,7 +40,7 @@ On NixOS programs are declared in the configuration, so **Remove** deletes the p
 
 To **install**, **Install apps** opens **Discover**: Flathub apps install instantly, with no password or rebuild, and then show up here to be removed.
 
-It won't remove pieces of the desktop itself (what's in `modules/niri.nix`, `boot-theme.nix` and `gpu.nix`) or what comes with NixOS or Plasma. Things installed with **Flatpak** or `nix profile` are removed right away. The first time it takes a few seconds to compute the sizes; after that they're cached in `~/.cache/mono-nix`.
+It won't remove pieces of the desktop itself (what's in `modules/niri.nix`, `boot-theme.nix` and `gpu.nix`) or what comes with NixOS. Things installed with **Flatpak** or `nix profile` are removed right away. The first time it takes a few seconds to compute the sizes; after that they're cached in `~/.cache/mono-nix`.
 
 ## Users
 

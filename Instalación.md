@@ -41,7 +41,7 @@ Lo mismo si cambias de cargador de arranque: el instalador gráfico suele poner 
 ## Qué ocurre en el primer arranque
 
 1. **GRUB** con el tema Mono Nix.
-2. **SDDM** con el fondo de onda. La sesión por defecto es **niri**; Plasma aparece en la lista.
+2. **SDDM** con el fondo de onda. Con la sesión **niri**.
 3. Al entrar en niri se lanzan solos el fondo (`mono-wallpaper`), la barra y el dock (`quickshell`), las notificaciones (`mako`), el agente de contraseñas (polkit) y el salvapantallas y apagado de pantalla (`mono-idle`).
 4. El escritorio está vacío, así que el dock se ve. Pulsa **Super** (un toque) para abrir el lanzador o **Super+Enter** para abrir una terminal.
 
